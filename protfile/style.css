@@ -966,95 +966,6 @@ header.scrolled {
     }
 }
 
-/* Skills Section */
-.skills {
-    background: var(--bg-primary);
-    position: relative;
-}
-
-.skills::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background: radial-gradient(ellipse at center, rgba(0, 212, 255, 0.03) 0%, transparent 70%);
-    pointer-events: none;
-}
-
-.skills-content {
-    max-width: 1200px;
-    margin: 0 auto;
-}
-
-.skills-grid {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 3rem;
-}
-
-.skill-category {
-    background: var(--glass-bg);
-    border: 1px solid var(--glass-border);
-    border-radius: var(--border-radius);
-    padding: 2rem;
-    backdrop-filter: blur(10px);
-    transition: var(--transition-smooth);
-}
-
-.skill-category:hover {
-    transform: translateY(-5px);
-    border-color: var(--accent-primary);
-    box-shadow: var(--shadow-hover);
-}
-
-.skill-category h3 {
-    color: var(--accent-primary);
-    font-size: 1.5rem;
-    margin-bottom: 1.5rem;
-    text-align: center;
-}
-
-.skill-items {
-    display: flex;
-    flex-direction: column;
-    gap: 1.5rem;
-}
-
-.skill-item {
-    display: flex;
-    align-items: center;
-    gap: 1rem;
-}
-
-.skill-item i {
-    color: var(--accent-primary);
-    font-size: 1.5rem;
-    width: 30px;
-    text-align: center;
-}
-
-.skill-item span {
-    flex: 1;
-    font-weight: 600;
-    color: var(--text-primary);
-}
-
-.skill-bar {
-    height: 8px;
-    background: var(--glass-bg);
-    border-radius: 4px;
-    overflow: hidden;
-    flex: 2;
-}
-
-.skill-fill {
-    height: 100%;
-    background: var(--accent-gradient);
-    border-radius: 4px;
-    transition: width 1s ease;
-}
 
 /* Services Section */
 .services {
@@ -1296,162 +1207,90 @@ header.scrolled {
     font-weight: 500;
 }
 
-/* Contact Section */
-.contact {
-    background: var(--bg-secondary);
-    position: relative;
+/* ===== Contact Section ===== */
+.section.contact {
+    padding: 60px 0;
 }
 
-.contact::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background: linear-gradient(135deg, rgba(0, 212, 255, 0.02) 0%, transparent 50%);
-    pointer-events: none;
+.section-title {
+    text-align: center;
+    margin-bottom: 40px;
+    font-size: 32px;
+    color: #222;
 }
 
+/* Container Grid */
 .contact-content {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 4rem;
-    max-width: 1400px;
-    margin: 0 auto;
-}
-
-.contact-info {
     display: flex;
-    flex-direction: column;
-    gap: 2rem;
+    justify-content: center;
 }
 
+/* Contact Info Grid */
+.contact-info {
+    display: grid;
+    grid-template-columns: 1fr; /* default mobile */
+    gap: 20px;
+    width: 100%;
+    max-width: 900px;
+}
+
+/* Individual Contact Item */
 .contact-item {
     display: flex;
     align-items: center;
-    gap: 1.5rem;
-    padding: 2rem;
-    background: var(--glass-bg);
-    border: 1px solid var(--glass-border);
-    border-radius: var(--border-radius);
-    backdrop-filter: blur(10px);
-    transition: var(--transition-smooth);
+    gap: 15px;
+    background: #14132c;
+    padding: 15px 20px;
+    border-radius: 10px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
 .contact-item:hover {
-    transform: translateX(10px);
-    border-color: var(--accent-primary);
+    transform: translateY(-3px);
+    box-shadow: 0 6px 15px rgba(0,0,0,0.1);
 }
 
+/* Icon */
 .contact-icon {
-    width: 60px;
-    height: 60px;
-    background: var(--accent-gradient);
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: var(--bg-primary);
-    font-size: 1.5rem;
+    font-size: 30px;
+    color: #0077b5; /* default, bisa disesuaikan tiap platform */
+    min-width: 40px;
 }
 
+/* Contact Details */
 .contact-details h3 {
-    color: var(--text-primary);
-    margin-bottom: 0.5rem;
-    font-size: 1.2rem;
+    margin: 0 0 5px;
+    font-size: 18px;
 }
-
 .contact-details p {
-    color: var(--text-secondary);
-    margin-bottom: 0.5rem;
+    margin: 0;
+    font-size: 14px;
+    color: #555;
 }
-
 .contact-details a {
-    color: var(--accent-primary);
+    display: inline-block;
+    margin-top: 5px;
+    font-size: 14px;
+    color: #0077b5;
     text-decoration: none;
-    font-weight: 500;
-    transition: var(--transition-fast);
 }
-
 .contact-details a:hover {
     text-decoration: underline;
 }
 
-.contact-form {
-    background: var(--glass-bg);
-    border: 1px solid var(--glass-border);
-    border-radius: var(--border-radius);
-    padding: 2.5rem;
-    backdrop-filter: blur(10px);
+/* ===== Media Query Desktop ===== */
+@media screen and (min-width: 768px) {
+    .contact-info {
+        grid-template-columns: 1fr 1fr; /* 2 kolom di desktop */
+    }
 }
 
-.form-group {
-    position: relative;
-    margin-bottom: 2rem;
+@media screen and (min-width: 1200px) {
+    .contact-info {
+        grid-template-columns: repeat(3, 1fr); /* 3 kolom untuk layar besar */
+    }
 }
 
-.form-group input,
-.form-group textarea {
-    width: 100%;
-    padding: 1rem;
-    background: transparent;
-    border: 2px solid var(--glass-border);
-    border-radius: var(--border-radius);
-    color: var(--text-primary);
-    font-size: 1rem;
-    transition: var(--transition-fast);
-    outline: none;
-}
-
-.form-group input:focus,
-.form-group textarea:focus {
-    border-color: var(--accent-primary);
-    box-shadow: 0 0 0 3px rgba(0, 212, 255, 0.1);
-}
-
-.form-group label {
-    position: absolute;
-    top: 3rem;
-    left: 1rem;
-    color: var(--text-secondary);
-    transition: var(--transition-fast);
-    pointer-events: none;
-}
-
-.form-group input:focus + label,
-.form-group input:not(:placeholder-shown) + label,
-.form-group textarea:focus + label,
-.form-group textarea:not(:placeholder-shown) + label {
-    top: -0.5rem;
-    left: 0.5rem;
-    font-size: 0.8rem;
-    color: var(--accent-primary);
-    background: var(--bg-secondary);
-    padding: 0 0.5rem;
-}
-
-.submit-btn {
-    width: 100%;
-    background: var(--accent-gradient);
-    color: var(--bg-primary);
-    border: none;
-    padding: 1rem 2rem;
-    border-radius: var(--border-radius-pill);
-    font-size: 1rem;
-    font-weight: 600;
-    cursor: pointer;
-    transition: var(--transition-smooth);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 0.8rem;
-}
-
-.submit-btn:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 10px 30px rgba(0, 212, 255, 0.3);
-}
 
 /* Responsive Updates */
 @media (max-width: 768px) {

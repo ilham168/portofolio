@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Projects – Ilham</title>
+
+    <!-- Inline CSS -->
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #0f0f0f;
+            color: #fff;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: auto;
+            padding: 30px 20px;
+        }
+
+        .section-title {
+            font-size: 32px;
+            font-weight: bold;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        /* Button Back */
+        .back-btn {
+            display: inline-block;
+            margin-bottom: 20px;
+            padding: 10px 16px;
+            background: #222;
+            color: #fff;
+            border-radius: 8px;
+            text-decoration: none;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        .back-btn:hover {
+            background: #333;
+        }
+
+        /* Project Card */
+        .project-card {
+            background: #1a1a1a;
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 40px;
+            box-shadow: 0 0 10px #000;
+        }
+
+        .project-card h3 {
+            margin-top: 0;
+            font-size: 26px;
+        }
+
+        .project-desc {
+            opacity: 0.85;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        /* Screenshot Grid */
+        .screenshot-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .screenshot-grid img {
+            width: 100%;
+            border-radius: 10px;
+            border: 2px solid #333;
+            background: #000;
+        }
+
+        /* Video */
+        .project-video {
+            width: 100%;
+            margin-top: 25px;
+        }
+
+        .project-video video {
+            width: 100%;
+            border-radius: 10px;
+            border: 2px solid #333;
+        }
+
+        /* Project Links */
+        .project-links {
+            margin-top: 20px;
+        }
+
+        .project-links a {
+            display: inline-block;
+            padding: 10px 15px;
+            background: #222;
+            color: #fff;
+            margin-right: 10px;
+            border-radius: 8px;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        .project-links a:hover {
+            background: #333;
+        }
+    </style>
+
+</head>
+<body>
+
+<div class="container">
+
+    <a href="index.html" class="back-btn">← Back to Home</a>
+
+    <h2 class="section-title">My Featured Projects</h2>
+
+    <!-- PROJECT 1 -->
+    <div class="project-card">
+        <h3>AI Legal/Medical Assistant (RAG)</h3>
+        <p class="project-desc">
+     An intelligent chatbot that can answer specific questions based on PDF documents (such as laws or medical journals).
+Uses RAG (Retrieval-Augmented Generation) techniques with Llama 3 and ChromaDB to provide accurate answers with page citations, without hallucinations.
+        </p>
+
+        <!-- Screenshot -->
+        <div class="screenshot-grid">
+            <img src="images/chat1.png" alt="Screenshot 1">
+            <img src="images/chat2.png" alt="Screenshot 2">
+        </div>
+
+        <!-- Video -->
+        <div class="project-video">
+            <video controls>
+                <source src="images/testchat.mp4" type="video/mp4">
+                Your browser does not support video.
+            </video>
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>

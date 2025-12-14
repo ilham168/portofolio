@@ -13,13 +13,10 @@ document.addEventListener('DOMContentLoaded', function() {
     const socialIcons = document.querySelectorAll('.social-icon');
 
     // Professions for typewriter effect
-    const professions = [
-        'Full-Stack Developer',
-        'Frontend Engineer', 
-        'Backend Developer',
-        'UI/UX Enthusiast',
-        'Problem Solver',
-        'Tech Innovator'
+    const professions = [ 
+        'Exploring Backend Tech',
+        'Aspiring AI Engineer',
+        'Never Stop Learning '
     ];
 
     // Typewriter Effect
