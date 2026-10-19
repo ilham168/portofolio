@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#0f0f0f">
-    <title>Real-Time Face Detection — Ilham</title>
+    <title>My Projects – Portofolio Ilham</title>
     <script>document.documentElement.classList.add('js');</script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -38,12 +38,18 @@
                 </p>
 
                 <div class="project-detail-grid">
-                    <img src="images/deteksiwajah.jpg" alt="Screenshot 1" loading="lazy">
-                    <img src="images/dete2.jpg" alt="Screenshot 2" loading="lazy">
+                    <picture>
+                        <source type="image/webp" srcset="images/optimized/deteksiwajah-800.webp 800w, images/optimized/deteksiwajah-1200.webp 1200w" sizes="(max-width: 640px) calc(100vw - 2rem), (max-width: 1200px) 46vw, 570px">
+                        <img src="images/deteksiwajah.jpg" alt="Screenshot 1" width="1594" height="921" loading="lazy" decoding="async">
+                    </picture>
+                    <picture>
+                        <source type="image/webp" srcset="images/optimized/dete2-800.webp 800w, images/optimized/dete2-1200.webp 1200w" sizes="(max-width: 640px) calc(100vw - 2rem), (max-width: 1200px) 46vw, 570px">
+                        <img src="images/dete2.jpg" alt="Screenshot 2" width="1604" height="935" loading="lazy" decoding="async">
+                    </picture>
                 </div>
 
                 <div class="project-video-panel">
-                    <video controls preload="none" playsinline poster="images/deteksiwajah.jpg" aria-label="Real-Time Face Detection demo video">
+                    <video controls preload="none" playsinline poster="images/posters/project2-poster.webp" aria-label="Real-Time Face Detection demo video">
                         <source src="images/dete.mp4" type="video/mp4">
                         Your browser does not support video.
                     </video>

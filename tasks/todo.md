@@ -41,10 +41,10 @@
 
 ## Slice 6 — Images
 
-- [ ] Generate 800/1200px WebP derivatives in `images/optimized/`.
-- [ ] Use `<picture>` with original fallback; add width/height; lazy below hero; eager hero.
-- [ ] Extract/assign video posters without re-encoding.
-- [ ] Verify and commit.
+- [x] Generate 800/1200px WebP derivatives in `images/optimized/`.
+- [x] Use `<picture>` with original fallback; add width/height; lazy below hero; eager hero.
+- [x] Extract/assign video posters without re-encoding.
+- [x] Verify and commit.
 
 ## Slice 7 — Verification
 

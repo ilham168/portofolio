@@ -79,6 +79,10 @@ img {
     max-width: 100%;
 }
 
+picture {
+    display: contents;
+}
+
 a {
     color: inherit;
 }
@@ -1780,6 +1784,7 @@ body.project-detail {
 .project-detail-grid img {
     display: block;
     width: 100%;
+    height: auto;
     aspect-ratio: 16 / 10;
     object-fit: cover;
     border: 1px solid rgba(148, 163, 184, 0.16);
@@ -1874,11 +1879,6 @@ body.project-detail {
 
 /* Responsive Updates */
 @media (max-width: 768px) {
-    .skills-grid {
-        grid-template-columns: 1fr;
-        gap: 2rem;
-    }
-
     .services-grid {
         grid-template-columns: 1fr;
         gap: 2rem;
@@ -1897,17 +1897,9 @@ body.project-detail {
     .contact-item {
         padding: 1.25rem;
     }
-
-    .contact-form {
-        padding: 2rem;
-    }
 }
 
 @media (max-width: 480px) {
-    .skill-category {
-        padding: 1.5rem;
-    }
-
     .service-card {
         padding: 1.35rem;
     }
