@@ -27,10 +27,10 @@
 
 ## Slice 4 — Projects + Contact
 
-- [ ] Rebuild 6 project cards with hash IDs, accessible links, tech chips.
-- [ ] Hide GitHub for projects 4 and 5; fix stray `</a>`.
-- [ ] Rebuild contact cards with AA contrast and all original links.
-- [ ] Verify and commit.
+- [x] Rebuild 6 project cards with hash IDs, accessible links, tech chips.
+- [x] Hide GitHub for projects 4 and 5; fix stray `</a>`.
+- [x] Rebuild contact cards with AA contrast and all original links.
+- [x] Verify and commit.
 
 ## Slice 5 — Project detail pages
 
