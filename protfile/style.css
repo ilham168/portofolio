@@ -43,6 +43,18 @@ body {
     max-width: 1400px;
     margin: 0 auto;
     padding: 0 2rem;
+    position: relative;
+    z-index: 2;
+}
+
+#particle-field {
+    position: fixed;
+    inset: 0;
+    z-index: 1;
+    display: block;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
 }
 
 /* Scrollbar Styling */
@@ -971,6 +983,7 @@ header.scrolled {
 .services {
     background: var(--bg-secondary);
     position: relative;
+    overflow: hidden;
 }
 
 .services::before {
@@ -1077,6 +1090,7 @@ header.scrolled {
 .projects {
     background: var(--bg-primary);
     position: relative;
+    overflow: hidden;
 }
 
 .projects::before {
