@@ -3,8 +3,11 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Amine_codes</title>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;900&display=swap">
+    <meta name="theme-color" content="#0a0a0a">
+    <title>Portofolio Ilham</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="style.css">
 </head>
@@ -12,10 +15,10 @@
     <canvas id="particle-field" aria-hidden="true"></canvas>
 
     <header>
-        <nav class="navbar">
-            <div class="nav-brand">ilham<span class="brand-dot">.</span></div>
-            <ul class="nav-menu">
-                <li><a href="#home" class="nav-link active">Home</a></li>
+        <nav class="navbar" aria-label="Primary navigation">
+            <a href="#home" class="nav-brand" aria-label="Ilham, back to home">ilham<span class="brand-dot">.</span></a>
+            <ul class="nav-menu" id="primary-navigation">
+                <li><a href="#home" class="nav-link active" aria-current="location">Home</a></li>
                 <li><a href="#about" class="nav-link">About</a></li>
                 <li><a href="#service" class="nav-link">Services</a></li>
                 <li><a href="#project" class="nav-link">Projects</a></li>
@@ -24,11 +27,11 @@
             <div class="nav-cta">
                 <a href="#contact" class="cta-btn">Let's Talk</a>
             </div>
-            <div class="hamburger">
+            <button class="hamburger" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="primary-navigation">
                 <span></span>
                 <span></span>
                 <span></span>
-            </div>
+            </button>
         </nav>
     </header>
 
@@ -37,9 +40,16 @@
             <div class="container">
                 <div class="home-content">
                     <div class="home-text">
+                        <div class="hero-meta">
+                            <span class="section-label">// 01 — home</span>
+                            <span class="status-badge">
+                                <span class="status-dot" aria-hidden="true"></span>
+                                Open to work
+                            </span>
+                        </div>
                         <div class="greeting">👋 Hello there!</div>
                         <h1 class="hero-title">I'm <span class="accent">Ilham</span></h1>
-                        <h2 class="hero-subtitle" id="rotating-profession"> </h2>
+                        <h2 class="hero-subtitle" id="rotating-profession"></h2>
                         <p class="hero-desc">I'm Ilham, a passionate learner who is currently exploring the world of Artificial Intelligence.
 I enjoy understanding how systems work from the basic concepts to how AI can help solve real-world problems.
 Right now, I'm focusing on deepening my knowledge of AI, programming, and modern software development.
@@ -71,7 +81,7 @@ My goal is to keep learning, experimenting, and building useful projects while i
                     
                     <div class="home-image">
                         <div class="image-container">
-                            <img src="images/img.jpg" alt="Profile photo of Asep" class="profile-image">
+                            <img src="images/img.jpg" alt="Profile photo of Ilham" class="profile-image">
                             <div class="floating-card card-1">
                                 <i class="fas fa-seedling"></i>
                                 <span>Growth Mindset</span>
@@ -95,7 +105,7 @@ My goal is to keep learning, experimenting, and building useful projects while i
                 <div class="about-content">
                     <div class="about-image">
                         <div class="image-wrapper">
-                            <img src="images/img1.jpg" alt="About Asep" class="about-img">
+                            <img src="images/img1.jpg" alt="About Ilham" class="about-img">
                         </div>
                     </div>
                     

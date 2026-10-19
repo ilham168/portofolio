@@ -12,11 +12,11 @@
 
 ## Slice 2 — Tokens, base, navbar, hero
 
-- [ ] Replace tokens/base/background declarations in `style.css` while keeping background values exact.
-- [ ] Rebuild navbar (sticky blur, active highlight, mobile menu button) and hero layout.
-- [ ] Apply decided title, alt text, status badge, section label, gradient CTA.
-- [ ] Update `script.js`: mobile menu, active section, reveal, typewriter (reduced motion), header scroll.
-- [ ] Verify and commit.
+- [x] Replace tokens/base/background declarations in `style.css` while keeping background values exact.
+- [x] Rebuild navbar (sticky blur, active highlight, mobile menu button) and hero layout.
+- [x] Apply decided title, alt text, status badge, section label, gradient CTA.
+- [x] Update `script.js`: mobile menu, active section, reveal, typewriter (reduced motion), header scroll.
+- [x] Verify and commit.
 
 ## Slice 3 — About + Services
 
