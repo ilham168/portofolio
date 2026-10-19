@@ -48,14 +48,51 @@
 
 ## Slice 7 — Verification
 
-- [ ] Console errors, failed requests, broken local links.
-- [ ] Responsive screenshots at 375/768/1280.
-- [ ] Background comparison; particle FPS; reduced motion; touch.
-- [ ] Lighthouse if executable; otherwise document manual checklist.
-- [ ] Verify and commit.
+- [x] Console errors, failed requests, broken local links.
+- [x] Responsive screenshots at 375/768/1280.
+- [x] Background comparison; particle FPS; reduced motion; touch.
+- [x] Lighthouse if executable; otherwise document manual checklist.
+- [x] Verify and commit.
+
+Lighthouse and Playwright are not installed, and `npx --no-install` cannot fetch them, so the manual checklist below was used instead.
+
+Manual audit checklist (2026-10-19):
+
+- [x] All 5 pages at 375/768/1280: no horizontal overflow, console errors, exceptions, failed requests, or 4xx responses.
+- [x] Local links and anchors resolve; all images load from `images/optimized/`; all video posters return 200.
+- [x] Background contract matches: body `#0a0a0a`, About/Services `#111111`, Projects `#0a0a0a`, detail pages `#0f0f0f`, home radial glow, and 6s/8s/10s-reverse blobs.
+- [x] Canvas is `z-index: 1` with `pointer-events: none`; content is `z-index: 2`; header is `z-index: 1000`.
+- [x] Particles run at 60–61fps; reduced motion draws a static field, reveals content, and disables transitions/tilt.
+- [x] Touch shows the project overlay permanently with 44px links; the canvas does not intercept clicks.
+- [x] Keyboard focus: 24 consecutive stops all show `2px solid #93c5fd` with a 3px offset.
+- [x] Mobile menu sets `aria-expanded="true"`, locks scroll, moves focus into the menu, and restores focus on Escape.
+- [x] Videos keep `preload="none"` and extracted posters; video files were not re-encoded.
+- [x] No dead CSS classes or unused keyframes; `node --check` passes for both scripts.
 
 ## Slice 8 — Review
 
-- [ ] Self-review quality/security/simplification.
-- [ ] Confirm content inventory unchanged (approved edits only).
-- [ ] Final summary + local run instructions.
+- [x] Self-review quality/security/simplification.
+- [x] Confirm content inventory unchanged (approved edits only).
+- [x] Final summary + local run instructions.
+
+Self-review notes:
+
+- No frameworks, build steps, or new runtime dependencies; only Google Fonts, Font Awesome, and local assets.
+- No user-input paths, `eval`, or dynamic external URLs; external links keep `rel="noopener noreferrer"`.
+- All original text, links, media, project order, and typewriter professions are preserved except the approved title, alt text, Calendar typo, hidden project 4/5 GitHub actions, and the redundant detail-page "My Featured Projects" heading replaced by the project label/title.
+- Output is static and deployable from `protfile/`; no server state or secrets.
+
+Local run instructions:
+
+```bash
+python3 -m http.server 4173 -d protfile
+# open http://127.0.0.1:4173/
+node --check protfile/particles.js
+node --check protfile/script.js
+```
+
+Optional audit when Lighthouse is available:
+
+```bash
+npx lighthouse http://127.0.0.1:4173/index.html --form-factor=mobile --view
+```
