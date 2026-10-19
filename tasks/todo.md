@@ -20,10 +20,10 @@
 
 ## Slice 3 — About + Services
 
-- [ ] Rebuild About with glass highlights and fixed nesting.
-- [ ] Rebuild 5 service cards with mono IDs, glass, tech chips, hover glow/tilt.
-- [ ] Add reveal/tilt behavior and reduced-motion guards.
-- [ ] Verify and commit.
+- [x] Rebuild About with glass highlights and fixed nesting.
+- [x] Rebuild 5 service cards with mono IDs, glass, tech chips, hover glow/tilt.
+- [x] Add reveal/tilt behavior and reduced-motion guards.
+- [x] Verify and commit.
 
 ## Slice 4 — Projects + Contact
 

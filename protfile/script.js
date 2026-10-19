@@ -1,6 +1,8 @@
 (() => {
     'use strict';
 
+    document.documentElement.classList.add('js');
+
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
     const mobileQuery = window.matchMedia('(max-width: 768px)');
     const professions = [
@@ -27,6 +29,8 @@
         const aboutButton = document.querySelector('.about-btn');
         const hireButtons = document.querySelectorAll('.hire-btn');
         const revealItems = document.querySelectorAll('[data-reveal]');
+        const revealGroups = document.querySelectorAll('[data-reveal-group]');
+        const tiltItems = document.querySelectorAll('[data-tilt]');
 
         let menuOpen = false;
         let typeTimer = 0;
@@ -307,6 +311,8 @@
             showNotification('CV download will be available soon!');
         });
 
+        setupTilt();
+
         onMediaChange(reduceMotion, handleMotionPreference);
         document.addEventListener('visibilitychange', () => {
             if (document.hidden) {
@@ -321,6 +327,40 @@
                 scrollToHash(window.location.hash);
             }
         });
+
+        function setupTilt() {
+            if (!tiltItems.length || reduceMotion.matches) return;
+            if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+
+            tiltItems.forEach((card) => {
+                let frame = 0;
+
+                card.addEventListener('pointermove', (event) => {
+                    if (reduceMotion.matches) return;
+
+                    const { clientX, clientY } = event;
+
+                    window.cancelAnimationFrame(frame);
+                    frame = window.requestAnimationFrame(() => {
+                        const rect = card.getBoundingClientRect();
+
+                        if (!rect.width || !rect.height) return;
+
+                        const x = (clientX - rect.left) / rect.width - 0.5;
+                        const y = (clientY - rect.top) / rect.height - 0.5;
+
+                        card.style.setProperty('--tilt-x', `${(-y * 3).toFixed(2)}deg`);
+                        card.style.setProperty('--tilt-y', `${(x * 3).toFixed(2)}deg`);
+                    });
+                }, { passive: true });
+
+                card.addEventListener('pointerleave', () => {
+                    window.cancelAnimationFrame(frame);
+                    card.style.removeProperty('--tilt-x');
+                    card.style.removeProperty('--tilt-y');
+                }, { passive: true });
+            });
+        }
 
         if (revealItems.length) {
             if (reduceMotion.matches || !('IntersectionObserver' in window)) {
@@ -338,10 +378,13 @@
                     rootMargin: '0px 0px -60px 0px'
                 });
 
-                revealItems.forEach((item, index) => {
-                    item.style.setProperty('--delay', `${Math.min(index, 6) * 60}ms`);
-                    observer.observe(item);
+                revealGroups.forEach((group) => {
+                    group.querySelectorAll('[data-reveal]').forEach((item, index) => {
+                        item.style.setProperty('--delay', `${Math.min(index, 8) * 70}ms`);
+                    });
                 });
+
+                revealItems.forEach((item) => observer.observe(item));
             }
         }
 

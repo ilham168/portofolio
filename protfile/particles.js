@@ -1,4 +1,3 @@
-// Antigravity particle field — vanilla Canvas 2D, no dependencies.
 (() => {
     'use strict';
 

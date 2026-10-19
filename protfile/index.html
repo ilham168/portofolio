@@ -5,10 +5,13 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#0a0a0a">
     <title>Portofolio Ilham</title>
+    <script>document.documentElement.classList.add('js');</script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'">
+    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap"></noscript>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" media="print" onload="this.media='all'">
+    <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"></noscript>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -102,43 +105,47 @@ My goal is to keep learning, experimenting, and building useful projects while i
 
         <section id="about" class="section about">
             <div class="container">
-                <div class="about-content">
-                    <div class="about-image">
+                <div class="about-content" data-reveal-group>
+                    <div class="about-image" data-reveal>
                         <div class="image-wrapper">
                             <img src="images/img1.jpg" alt="About Ilham" class="about-img">
                         </div>
                     </div>
-                    
-                    <div class="about-text">
-                        <h2 class="section-title">About Me</h2>
-                        <div class="about-description">
-                        <p>I'm Ilham, a software development enthusiast based in Indonesia who is currently learning and exploring the world of Artificial Intelligence. My journey in tech has been shaped by curiosity especially about how systems work, from the fundamentals to real-world applications.</p>
-                        
-                        <p>I'm actively developing my skills in programming, AI, and modern software development. I enjoy building projects that help me understand concepts more deeply while improving step by step through hands-on practice.</p>
-                        
-                        <p>Outside of coding and learning AI, I usually spend my time exploring new ideas, experimenting with small projects, or discovering technologies that can expand my knowledge and creativity.</p>
-                    </div>
 
-                        <div class="about-highlights">
+                    <div class="about-text">
+                        <div class="section-heading" data-reveal>
+                            <span class="section-label">// 02 — about</span>
+                            <h2 class="section-title">About Me</h2>
+                        </div>
+                        <div class="about-description" data-reveal>
+                            <p>I'm Ilham, a software development enthusiast based in Indonesia who is currently learning and exploring the world of Artificial Intelligence. My journey in tech has been shaped by curiosity especially about how systems work, from the fundamentals to real-world applications.</p>
+
+                            <p>I'm actively developing my skills in programming, AI, and modern software development. I enjoy building projects that help me understand concepts more deeply while improving step by step through hands-on practice.</p>
+
+                            <p>Outside of coding and learning AI, I usually spend my time exploring new ideas, experimenting with small projects, or discovering technologies that can expand my knowledge and creativity.</p>
+                        </div>
+
+                        <div class="about-highlights" data-reveal>
                             <div class="highlight">
-                                <i class="fas fa-graduation-cap"></i>
+                                <i class="fas fa-graduation-cap" aria-hidden="true"></i>
                                 <div>
                                     <h4>Education</h4>
                                     <p>Universitas Teknologi Digital Indonesia</p>
                                 </div>
                             </div>
                             <div class="highlight">
-                                <i class="fas fa-map-marker-alt"></i>
+                                <i class="fas fa-map-marker-alt" aria-hidden="true"></i>
                                 <div>
                                     <h4>Location</h4>
                                     <p>Banguntapan, Bantul, Yogyakarta</p>
                                 </div>
                             </div>
+                        </div>
 
-                        <div class="about-actions">
-                            <button class="about-btn">
+                        <div class="about-actions" data-reveal>
+                            <button class="about-btn" type="button">
                                 <span>Download CV</span>
-                                <i class="fas fa-download"></i>
+                                <i class="fas fa-download" aria-hidden="true"></i>
                             </button>
                         </div>
                     </div>
@@ -148,13 +155,17 @@ My goal is to keep learning, experimenting, and building useful projects while i
         <!-- Services Section -->
         <section id="service" class="section services">
             <div class="container">
-                <h2 class="section-title">What I Do</h2>
+                <div class="section-heading section-heading-center" data-reveal>
+                    <span class="section-label">// 03 — services</span>
+                    <h2 class="section-title">What I Do</h2>
+                </div>
                 <div class="services-content">
-                    <div class="services-grid">
+                    <div class="services-grid" data-reveal-group>
 
-                        <div class="service-card">
+                        <div class="service-card" data-reveal data-tilt>
+                            <span class="service-id" aria-hidden="true">0x01</span>
                             <div class="service-icon">
-                                <i class="fas fa-brain"></i>
+                                <i class="fas fa-brain" aria-hidden="true"></i>
                             </div>
                             <h3>AI & Machine Learning Learning Path</h3>
                             <p>I am currently learning and practicing fundamental AI and Machine Learning concepts, including supervised learning, deep learning basics, and model training.</p>
@@ -165,9 +176,10 @@ My goal is to keep learning, experimenting, and building useful projects while i
                             </div>
                         </div>
 
-                        <div class="service-card">
+                        <div class="service-card" data-reveal data-tilt>
+                            <span class="service-id" aria-hidden="true">0x02</span>
                             <div class="service-icon">
-                                <i class="fas fa-code"></i>
+                                <i class="fas fa-code" aria-hidden="true"></i>
                             </div>
                             <h3>Software Development</h3>
                             <p>I build small to medium projects to improve my understanding of algorithms, data structures, and real-world development workflows using languages I am studying.</p>
@@ -178,9 +190,10 @@ My goal is to keep learning, experimenting, and building useful projects while i
                             </div>
                         </div>
 
-                        <div class="service-card">
+                        <div class="service-card" data-reveal data-tilt>
+                            <span class="service-id" aria-hidden="true">0x03</span>
                             <div class="service-icon">
-                                <i class="fas fa-globe"></i>
+                                <i class="fas fa-globe" aria-hidden="true"></i>
                             </div>
                             <h3>Web Development (Learning)</h3>
                             <p>I develop simple websites and web-based applications to strengthen my understanding of frontend and backend fundamentals.</p>
@@ -191,9 +204,10 @@ My goal is to keep learning, experimenting, and building useful projects while i
                             </div>
                         </div>
 
-                        <div class="service-card">
+                        <div class="service-card" data-reveal data-tilt>
+                            <span class="service-id" aria-hidden="true">0x04</span>
                             <div class="service-icon">
-                                <i class="fas fa-robot"></i>
+                                <i class="fas fa-robot" aria-hidden="true"></i>
                             </div>
                             <h3>AI Mini Projects</h3>
                             <p>I enjoy experimenting with small AI-based projects such as text classification, basic computer vision, and simple neural network implementations.</p>
@@ -204,9 +218,10 @@ My goal is to keep learning, experimenting, and building useful projects while i
                             </div>
                         </div>
 
-                        <div class="service-card">
+                        <div class="service-card" data-reveal data-tilt>
+                            <span class="service-id" aria-hidden="true">0x05</span>
                             <div class="service-icon">
-                                <i class="fas fa-lightbulb"></i>
+                                <i class="fas fa-lightbulb" aria-hidden="true"></i>
                             </div>
                             <h3>Continuous Learning</h3>
                             <p>I regularly explore new technologies, tools, and frameworks to expand my skills and stay updated with the fast-moving tech world.</p>
