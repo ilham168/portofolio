@@ -34,10 +34,10 @@
 
 ## Slice 5 — Project detail pages
 
-- [ ] Replace inline CSS with shared `style.css`; keep `#0f0f0f` background.
-- [ ] Add canvas, particles, shared header/back link, project meta, poster + `preload="none"` videos.
-- [ ] Preserve all text/media/links; fix Calendar typo.
-- [ ] Verify and commit.
+- [x] Replace inline CSS with shared `style.css`; keep `#0f0f0f` background.
+- [x] Add canvas, particles, shared header/back link, project meta, poster + `preload="none"` videos.
+- [x] Preserve all text/media/links; fix Calendar typo.
+- [x] Verify and commit.
 
 ## Slice 6 — Images
 
