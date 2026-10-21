@@ -171,6 +171,165 @@
     --notification-shadow: 0 18px 44px rgba(0, 0, 0, 0.42);
 }
 
+[data-theme="light"] {
+    --bg-primary: #f8fafc;
+    --bg-secondary: #ffffff;
+    --bg-tertiary: #f1f5f9;
+
+    --text-primary: #0f172a;
+    --text-secondary: #475569;
+    --text-muted: #64748b;
+
+    --blue-300: #2563eb;
+    --blue-400: #1d4ed8;
+    --blue-500: #2563eb;
+    --blue-600: #1d4ed8;
+    --cyan-400: #0284c7;
+    --violet-400: #7c3aed;
+
+    --accent-primary: #1d4ed8;
+    --accent-secondary: #0284c7;
+    --accent-fill: #2563eb;
+    --on-accent: #ffffff;
+    --accent-gradient: linear-gradient(100deg, #1d4ed8 0%, #0284c7 55%, #7c3aed 100%);
+    --accent-gradient-hover: linear-gradient(100deg, #2563eb 0%, #0369a1 55%, #6d28d9 100%);
+    --gradient-fill: linear-gradient(135deg, #1d4ed8 0%, #2563eb 55%, #0284c7 130%);
+
+    --border-accent: rgba(37, 99, 235, 0.28);
+    --glass-bg: rgba(255, 255, 255, 0.82);
+    --glass-bg-strong: rgba(255, 255, 255, 0.95);
+    --glass-border: rgba(203, 213, 225, 0.8);
+
+    --shadow-glow: 0 8px 30px rgba(37, 99, 235, 0.08);
+    --shadow-card: 0 10px 30px -5px rgba(15, 23, 42, 0.07), 0 0 0 1px rgba(226, 232, 240, 0.8);
+    --shadow-hover: 0 20px 40px -10px rgba(37, 99, 235, 0.15), 0 0 0 1px rgba(37, 99, 235, 0.3);
+    --glow-blue: 0 0 30px rgba(37, 99, 235, 0.12);
+    --glow-blue-strong: 0 12px 40px rgba(37, 99, 235, 0.18);
+    --focus-ring: 2px solid #2563eb;
+
+    /* Header tokens */
+    --header-bg: rgba(248, 250, 252, 0.82);
+    --header-border: rgba(226, 232, 240, 0.85);
+    --header-bg-scrolled: rgba(255, 255, 255, 0.94);
+    --header-border-scrolled: rgba(203, 213, 225, 0.85);
+    --header-shadow-scrolled: 0 10px 30px rgba(15, 23, 42, 0.06);
+
+    /* Nav brand & pill */
+    --nav-brand-color: #0f172a;
+    --nav-pill-bg: rgba(241, 245, 249, 0.88);
+    --nav-pill-border: rgba(203, 213, 225, 0.85);
+    --nav-pill-shadow: 0 2px 8px rgba(15, 23, 42, 0.04), inset 0 1px 0 rgba(255, 255, 255, 0.8);
+    --nav-link-hover-color: #0f172a;
+    --nav-link-hover-bg: rgba(37, 99, 235, 0.08);
+    --nav-link-active-color: #ffffff;
+    --nav-link-active-bg: linear-gradient(135deg, #1d4ed8 0%, #2563eb 100%);
+    --nav-link-active-shadow: 0 4px 14px rgba(37, 99, 235, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+
+    /* Mobile menu & toggle */
+    --mobile-menu-bg: rgba(255, 255, 255, 0.98);
+    --mobile-nav-link-bg: rgba(241, 245, 249, 0.85);
+    --mobile-nav-link-border: rgba(203, 213, 225, 0.8);
+    --hamburger-bg: rgba(241, 245, 249, 0.85);
+
+    /* CTA buttons */
+    --cta-shadow: 0 6px 20px rgba(37, 99, 235, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+    --cta-shadow-hover: 0 10px 28px rgba(37, 99, 235, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+
+    /* Hero elements */
+    --badge-bg: rgba(241, 245, 249, 0.85);
+    --badge-border: rgba(203, 213, 225, 0.9);
+    --hero-btn-secondary-bg: rgba(255, 255, 255, 0.85);
+    --hero-btn-secondary-border: rgba(203, 213, 225, 0.9);
+    --hero-btn-secondary-hover-bg: rgba(37, 99, 235, 0.08);
+    --hero-btn-secondary-hover-border: rgba(37, 99, 235, 0.45);
+    --social-btn-bg: rgba(255, 255, 255, 0.85);
+    --social-btn-border: rgba(203, 213, 225, 0.9);
+    --social-btn-hover-bg: rgba(37, 99, 235, 0.08);
+    --social-btn-hover-border: rgba(37, 99, 235, 0.45);
+
+    /* Floating cards & profile */
+    --profile-border: rgba(203, 213, 225, 0.8);
+    --profile-shadow: 0 24px 60px rgba(15, 23, 42, 0.12), 0 0 0 1px rgba(37, 99, 235, 0.1);
+    --profile-shadow-hover: 0 30px 70px rgba(15, 23, 42, 0.16), 0 0 0 1px rgba(37, 99, 235, 0.2);
+    --float-card-bg: rgba(255, 255, 255, 0.92);
+    --float-card-border: rgba(203, 213, 225, 0.85);
+    --float-card-shadow: 0 14px 30px rgba(15, 23, 42, 0.08);
+
+    /* Decorative blobs & glows */
+    --blob-opacity: 0.28;
+    --blob-cyan: rgba(2, 132, 199, 0.16);
+    --blob-cyan-subtle: rgba(2, 132, 199, 0.08);
+    --home-radial-glow: radial-gradient(ellipse at center, rgba(37, 99, 235, 0.035) 0%, transparent 70%);
+    --about-linear-glow: linear-gradient(135deg, rgba(37, 99, 235, 0.025) 0%, transparent 50%);
+
+    /* About section */
+    --about-img-border: rgba(203, 213, 225, 0.8);
+    --about-img-shadow: 0 24px 60px rgba(15, 23, 42, 0.1), 0 0 0 1px rgba(37, 99, 235, 0.08);
+    --about-img-shadow-hover: 0 30px 70px rgba(15, 23, 42, 0.14), 0 0 0 1px rgba(37, 99, 235, 0.18);
+    --highlight-bg: rgba(255, 255, 255, 0.85);
+    --highlight-border: rgba(226, 232, 240, 0.9);
+    --highlight-hover-border: rgba(37, 99, 235, 0.4);
+    --highlight-hover-shadow: 0 14px 30px rgba(15, 23, 42, 0.06);
+    --highlight-icon-bg: rgba(37, 99, 235, 0.08);
+    --highlight-icon-border: rgba(37, 99, 235, 0.2);
+    --about-btn-bg: rgba(255, 255, 255, 0.9);
+    --about-btn-border: rgba(203, 213, 225, 0.9);
+    --about-btn-hover-bg: rgba(37, 99, 235, 0.08);
+    --about-btn-hover-border: rgba(37, 99, 235, 0.45);
+
+    /* Services cards */
+    --card-surface-bg: linear-gradient(150deg, rgba(255, 255, 255, 0.95), rgba(248, 250, 252, 0.9));
+    --card-surface-border: rgba(226, 232, 240, 0.95);
+    --card-surface-hover-border: rgba(37, 99, 235, 0.4);
+    --card-surface-hover-shadow: 0 20px 40px rgba(15, 23, 42, 0.08), 0 0 0 1px rgba(37, 99, 235, 0.15);
+    --card-glow: radial-gradient(circle, rgba(37, 99, 235, 0.08) 0%, transparent 65%);
+    --card-icon-bg: rgba(37, 99, 235, 0.08);
+    --card-icon-border: rgba(37, 99, 235, 0.2);
+    --chip-bg: rgba(241, 245, 249, 0.9);
+    --chip-border: rgba(203, 213, 225, 0.8);
+
+    /* Projects cards */
+    --project-img-bg: #f1f5f9;
+    --project-id-bg: rgba(255, 255, 255, 0.88);
+    --project-id-border: rgba(37, 99, 235, 0.28);
+    --project-overlay-bg: linear-gradient(180deg, rgba(15, 23, 42, 0.05), rgba(15, 23, 42, 0.65));
+    --project-overlay-touch-bg: linear-gradient(180deg, transparent 55%, rgba(15, 23, 42, 0.65));
+    --project-link-bg: rgba(255, 255, 255, 0.92);
+    --project-link-border: rgba(37, 99, 235, 0.35);
+    --project-link-hover-bg: rgba(37, 99, 235, 0.15);
+    --project-link-hover-border: rgba(37, 99, 235, 0.6);
+
+    /* Contact cards */
+    --contact-card-bg: linear-gradient(150deg, rgba(255, 255, 255, 0.95), rgba(248, 250, 252, 0.9));
+    --contact-card-border: rgba(226, 232, 240, 0.95);
+    --contact-card-hover-border: rgba(37, 99, 235, 0.4);
+    --contact-card-hover-shadow: 0 16px 36px rgba(15, 23, 42, 0.08);
+    --contact-icon-bg: rgba(37, 99, 235, 0.08);
+    --contact-icon-border: rgba(37, 99, 235, 0.2);
+
+    /* Project Detail Pages */
+    --detail-bg: #f8fafc;
+    --detail-back-bg: rgba(255, 255, 255, 0.85);
+    --detail-back-border: rgba(203, 213, 225, 0.85);
+    --detail-back-hover-bg: rgba(37, 99, 235, 0.08);
+    --detail-back-hover-border: rgba(37, 99, 235, 0.45);
+    --detail-grid-img-border: rgba(203, 213, 225, 0.85);
+    --detail-grid-img-bg: #f1f5f9;
+    --detail-grid-img-shadow: 0 14px 34px rgba(15, 23, 42, 0.07);
+    --detail-video-panel-bg: linear-gradient(150deg, rgba(255, 255, 255, 0.95), rgba(248, 250, 252, 0.9));
+    --detail-video-panel-border: rgba(226, 232, 240, 0.95);
+    --detail-video-bg: #0f172a;
+    --detail-link-bg: rgba(255, 255, 255, 0.9);
+    --detail-link-border: rgba(203, 213, 225, 0.9);
+    --detail-link-hover-bg: rgba(37, 99, 235, 0.08);
+    --detail-link-hover-border: rgba(37, 99, 235, 0.45);
+
+    /* Notification */
+    --notification-bg: rgba(255, 255, 255, 0.96);
+    --notification-border: rgba(37, 99, 235, 0.35);
+    --notification-shadow: 0 16px 40px rgba(15, 23, 42, 0.12);
+}
+
 * {
     margin: 0;
     padding: 0;
@@ -823,7 +982,7 @@ html.theme-transitioning *::after {
     transform: translateY(-2px);
     border-color: var(--social-btn-hover-border);
     background: var(--social-btn-hover-bg);
-    color: #dbeafe;
+    color: var(--blue-300);
     box-shadow: 0 8px 22px rgba(37, 99, 235, 0.16);
 }
 
@@ -1942,7 +2101,7 @@ body.project-detail {
 .project-back:hover {
     border-color: var(--detail-back-hover-border);
     background: var(--detail-back-hover-bg);
-    color: #ffffff;
+    color: var(--text-primary);
 }
 
 .project-main {

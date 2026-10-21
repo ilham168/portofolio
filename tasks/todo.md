@@ -17,13 +17,13 @@
 - [x] Commit Slice 2.
 
 ## Slice 3 — Light theme palette & dynamic elements (Particles + Blobs)
-- [ ] Add `[data-theme="light"]` token overrides for all sections, cards, text, buttons, and shadows in `style.css`.
-- [ ] Update `particles.js` to dynamically transition colors between dark and light themes without canvas reset or reload.
-- [ ] Adjust cyan background blobs for light theme with reduced opacity.
+- [x] Add `[data-theme="light"]` token overrides for all sections, cards, text, buttons, and shadows in `style.css`.
+- [x] Update `particles.js` to dynamically transition colors between dark and light themes without canvas reset or reload.
+- [x] Adjust cyan background blobs for light theme with reduced opacity.
   - Acceptance: Light theme passes WCAG AA contrast; particles are clearly visible on light; dark theme remains 100% unchanged.
   - Verify: Headless screenshot capture in both themes; check computed styles and particle rendering.
   - Files: `protfile/style.css`, `protfile/particles.js`, `protfile/script.js`
-- [ ] Commit Slice 3.
+- [x] Commit Slice 3.
 
 ## Slice 4 — i18n core engine & toggle UI (Navbar & Hero slice)
 - [ ] Create `protfile/i18n.js` with dictionary structure and safe DOM update engine (`textContent` + `setAttribute` only).

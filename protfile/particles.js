@@ -7,7 +7,8 @@
     const ctx = canvas.getContext('2d', { alpha: true });
     if (!ctx) return;
 
-    const COLORS = ['#2563eb', '#3b82f6', '#60a5fa', '#60a5fa', '#22d3ee'];
+    const DARK_PALETTE = ['#2563eb', '#3b82f6', '#60a5fa', '#60a5fa', '#22d3ee'];
+    const LIGHT_PALETTE = ['#1d4ed8', '#2563eb', '#0284c7', '#3b82f6'];
     const COUNT_PER_AREA = 9000;
     const MAX_DESKTOP = 150;
     const MAX_MOBILE = 60;
@@ -28,6 +29,20 @@
 
     const random = (min, max) => min + Math.random() * (max - min);
 
+    function hexToRgb(hex) {
+        const clean = hex.replace('#', '');
+        const num = parseInt(clean, 16);
+        return {
+            r: (num >> 16) & 255,
+            g: (num >> 8) & 255,
+            b: num & 255
+        };
+    }
+
+    function getActiveTheme() {
+        return document.documentElement.getAttribute('data-theme') || 'dark';
+    }
+
     function getParticleCount() {
         const count = Math.round((width * height) / COUNT_PER_AREA);
         const cap = width <= 768 ? MAX_MOBILE : MAX_DESKTOP;
@@ -37,6 +52,11 @@
     function createParticle() {
         const direction = Math.random() * Math.PI * 2;
         const speed = random(0.06, 0.22);
+        const isLight = getActiveTheme() === 'light';
+        const palette = isLight ? LIGHT_PALETTE : DARK_PALETTE;
+        const hex = palette[(Math.random() * palette.length) | 0];
+        const rgb = hexToRgb(hex);
+        const alpha = isLight ? random(0.35, 0.75) : random(0.18, 0.58);
 
         return {
             x: Math.random() * width,
@@ -46,15 +66,48 @@
             baseVx: Math.cos(direction) * speed,
             baseVy: Math.sin(direction) * speed,
             size: random(1, 3),
-            alpha: random(0.18, 0.58),
+            r: rgb.r,
+            g: rgb.g,
+            b: rgb.b,
+            alpha: alpha,
+            targetR: rgb.r,
+            targetG: rgb.g,
+            targetB: rgb.b,
+            targetAlpha: alpha,
             dash: Math.random() < 0.3,
             dashLength: random(4, 10),
             angle: direction,
             phase: Math.random() * Math.PI * 2,
             frequency: random(0.15, 0.5),
-            amplitude: random(0.02, 0.08),
-            color: COLORS[(Math.random() * COLORS.length) | 0]
+            amplitude: random(0.02, 0.08)
         };
+    }
+
+    function setThemePalette(theme) {
+        const isLight = theme === 'light';
+        const palette = isLight ? LIGHT_PALETTE : DARK_PALETTE;
+        const minAlpha = isLight ? 0.35 : 0.18;
+        const maxAlpha = isLight ? 0.75 : 0.58;
+
+        for (const particle of particles) {
+            const hex = palette[(Math.random() * palette.length) | 0];
+            const rgb = hexToRgb(hex);
+            particle.targetR = rgb.r;
+            particle.targetG = rgb.g;
+            particle.targetB = rgb.b;
+            particle.targetAlpha = random(minAlpha, maxAlpha);
+
+            if (reduceMotion.matches) {
+                particle.r = particle.targetR;
+                particle.g = particle.targetG;
+                particle.b = particle.targetB;
+                particle.alpha = particle.targetAlpha;
+            }
+        }
+
+        if (reduceMotion.matches) {
+            drawParticles();
+        }
     }
 
     function createParticles(count) {
@@ -65,9 +118,10 @@
         ctx.clearRect(0, 0, width, height);
 
         for (const particle of particles) {
-            ctx.globalAlpha = particle.alpha;
-            ctx.strokeStyle = particle.color;
-            ctx.fillStyle = particle.color;
+            const currentAlpha = Math.max(0, Math.min(1, particle.alpha));
+            const colorStyle = `rgba(${particle.r | 0}, ${particle.g | 0}, ${particle.b | 0}, ${currentAlpha.toFixed(2)})`;
+            ctx.strokeStyle = colorStyle;
+            ctx.fillStyle = colorStyle;
 
             if (particle.dash) {
                 const half = particle.dashLength / 2;
@@ -86,11 +140,16 @@
                 ctx.fill();
             }
         }
-
-        ctx.globalAlpha = 1;
     }
 
     function updateParticle(particle, delta, timeSeconds) {
+        if (!reduceMotion.matches) {
+            const colorSpeed = 0.08 * delta;
+            particle.r += (particle.targetR - particle.r) * colorSpeed;
+            particle.g += (particle.targetG - particle.g) * colorSpeed;
+            particle.b += (particle.targetB - particle.b) * colorSpeed;
+            particle.alpha += (particle.targetAlpha - particle.alpha) * colorSpeed;
+        }
         const repelRadius = width <= 768 ? 110 : 140;
 
         if (pointer.active) {
@@ -243,6 +302,25 @@
             reduceMotion.addEventListener('change', handleMotionChange);
         } else if (typeof reduceMotion.addListener === 'function') {
             reduceMotion.addListener(handleMotionChange);
+        }
+
+        window.addEventListener('themechange', (event) => {
+            const nextTheme = event.detail?.theme || getActiveTheme();
+            setThemePalette(nextTheme);
+        });
+
+        if ('MutationObserver' in window) {
+            const themeObserver = new MutationObserver((mutations) => {
+                for (const mutation of mutations) {
+                    if (mutation.attributeName === 'data-theme') {
+                        setThemePalette(getActiveTheme());
+                    }
+                }
+            });
+            themeObserver.observe(document.documentElement, {
+                attributes: true,
+                attributeFilter: ['data-theme']
+            });
         }
 
         start();
