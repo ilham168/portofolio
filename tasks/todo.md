@@ -8,13 +8,13 @@
 - [x] Commit Slice 1.
 
 ## Slice 2 — Theme toggle UI, localStorage, and anti-flash
-- [ ] Add inline anti-flash script in `<head>` and meta color-scheme/theme-color to all 5 HTML files.
-- [ ] Implement theme toggle button (desktop navbar + mobile menu) with sun/moon icons and dynamic aria-label.
-- [ ] Implement theme persistence in `localStorage` with `'dark' | 'light'` whitelist.
+- [x] Add inline anti-flash script in `<head>` and meta color-scheme/theme-color to all 5 HTML files.
+- [x] Implement theme toggle button (desktop navbar + mobile menu) with sun/moon icons and dynamic aria-label.
+- [x] Implement theme persistence in `localStorage` with `'dark' | 'light'` whitelist.
   - Acceptance: Reloading page preserves theme without flash; keyboard accessible.
   - Verify: Test simulated reload with localStorage preset; inspect `data-theme` on `<html>`.
   - Files: `protfile/index.html`, `protfile/project2.html` … `project5.html`, `protfile/style.css`, `protfile/script.js`
-- [ ] Commit Slice 2.
+- [x] Commit Slice 2.
 
 ## Slice 3 — Light theme palette & dynamic elements (Particles + Blobs)
 - [ ] Add `[data-theme="light"]` token overrides for all sections, cards, text, buttons, and shadows in `style.css`.

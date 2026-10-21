@@ -3,9 +3,26 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="color-scheme" content="dark light">
     <meta name="theme-color" content="#0a0a0a">
     <title>Portofolio Ilham</title>
-    <script>document.documentElement.classList.add('js');</script>
+    <script>
+        (function() {
+            try {
+                var validThemes = {'dark': true, 'light': true};
+                var savedTheme = localStorage.getItem('theme');
+                var theme = validThemes[savedTheme] ? savedTheme : null;
+                if (!theme) {
+                    theme = window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+                }
+                document.documentElement.setAttribute('data-theme', theme);
+                document.documentElement.style.colorScheme = theme;
+                document.documentElement.classList.add('js');
+            } catch (e) {
+                document.documentElement.classList.add('js');
+            }
+        })();
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'">
@@ -27,14 +44,20 @@
                 <li><a href="#project" class="nav-link">Projects</a></li>
                 <li><a href="#contact" class="nav-link">Contact</a></li>
             </ul>
-            <div class="nav-cta">
-                <a href="#contact" class="cta-btn">Let's Talk</a>
+            <div class="nav-actions">
+                <button class="theme-toggle" type="button" aria-label="Switch to light theme" aria-pressed="false" data-theme-toggle>
+                    <i class="fas fa-sun theme-icon-sun" aria-hidden="true"></i>
+                    <i class="fas fa-moon theme-icon-moon" aria-hidden="true"></i>
+                </button>
+                <div class="nav-cta">
+                    <a href="#contact" class="cta-btn">Let's Talk</a>
+                </div>
+                <button class="hamburger" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="primary-navigation">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
             </div>
-            <button class="hamburger" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="primary-navigation">
-                <span></span>
-                <span></span>
-                <span></span>
-            </button>
         </nav>
     </header>
 
