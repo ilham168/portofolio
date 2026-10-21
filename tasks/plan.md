@@ -1,52 +1,48 @@
-# Implementation Plan — Web3 Redesign
+# Implementation Plan — Theme & i18n (Dark/Light + Bilingual)
 
-Spec: `SPEC.md` (approved 2026-10-19)
-Branch: `redesign/web3-theme`
-Site root: `protfile/`
+Spec: `SPEC.md`
+Branch: `feature/theme-i18n`
+Root: `protfile/`
 
 ## Strategy
 
-Ship thin vertical slices. Each slice is verified before the next one starts and committed atomically. The particle field goes first because it is the riskiest new subsystem and because its z-index contract affects every later layout decision.
+Deliver changes through small, verifiable, thin vertical slices. Each slice is tested and verified in headless browser before committing atomically. No code proceeds without passing verification.
 
-## Order
+---
 
-| # | Slice | Depends on | Files |
-|---|---|---|---|
-| 1 | Particle field on the existing design | — | `particles.js`, `style.css`, 5 HTML pages |
-| 2 | Design tokens, base layer, navbar, hero | 1 | `style.css`, `script.js`, `index.html` |
-| 3 | About + Services | 2 | `style.css`, `index.html`, `script.js` |
-| 4 | Projects + Contact + HTML cleanup | 3 | `style.css`, `index.html`, `script.js` |
-| 5 | Project detail pages 2–5 | 2 | `style.css`, `project2–5.html` |
-| 6 | WebP derivatives, responsive images, video posters | 2 | `index.html`, `project2–5.html`, `images/optimized/*` |
-| 7 | Accessibility/performance polish + browser verification | 1–6 | all |
-| 8 | Self-review, simplification, final docs | 7 | all |
+## Slices & Dependencies
+
+| Slice | Focus | Dependencies | Files Touched | Verification |
+|---|---|---|---|---|
+| **Slice 1** | Refactor hardcoded CSS colors to variables | — | `protfile/style.css` | Screenshot diff on Dark theme to guarantee 100% visual identity. `node --check`. |
+| **Slice 2** | Theme toggle UI, localStorage, and anti-flash | Slice 1 | `protfile/index.html`, `protfile/project2–5.html`, `protfile/style.css`, `protfile/script.js` | Anti-flash test in `<head>`, toggle clicks persist in `localStorage`, keyboard accessibility. |
+| **Slice 3** | Light theme palette & dynamic elements (Particles + Blobs) | Slice 2 | `protfile/style.css`, `protfile/particles.js`, `protfile/script.js` | Visual verification of light theme on all sections, particle contrast, smooth theme switch without reload. |
+| **Slice 4** | i18n core engine & toggle UI (Navbar & Hero slice) | Slice 2 | `protfile/i18n.js`, `protfile/index.html`, `protfile/style.css`, `protfile/script.js` | Language toggle switches Navbar & Hero synchronously, localStorage persistence, anti-flash, no `innerHTML`. |
+| **Slice 5** | Complete i18n translation of `index.html` | Slice 4 | `protfile/i18n.js`, `protfile/index.html`, `protfile/script.js` | Full page translation check (About, Services, Projects, Contact, Typewriter, CV notification, metadata). |
+| **Slice 6** | i18n translation for project detail pages (2–5) | Slice 5 | `protfile/i18n.js`, `protfile/project2.html` … `project5.html` | Verification of detail pages in EN and ID, nav back links, media labels, metadata. |
+| **Slice 7** | Polish, Accessibility, Responsive layout, and Audit | Slice 1–6 | All HTML/CSS/JS files | Headless Chrome audit at 375px/768px/1280px across both themes and both languages. Zero console errors. |
+
+---
 
 ## Verification Checkpoints
 
-After every slice:
+After each slice:
+1. `node --check` on all modified JavaScript files.
+2. Headless Chrome screenshot and DOM check at 375px, 768px, and 1280px.
+3. Verify zero console errors, zero failed requests.
+4. Verify accessibility (focus visible, aria attributes).
+5. Verify no regressions on dark theme.
+6. Commit atomically.
 
-1. `node --check protfile/particles.js && node --check protfile/script.js`
-2. Serve: `python3 -m http.server 4173 -d protfile`
-3. Chrome headless screenshots at 375×812, 768×1024, 1280×900.
-4. Console errors: CDP/Playwright if available; otherwise manual checklist.
-5. Confirm background contract unchanged.
-6. Commit with a small, descriptive message.
+---
 
-## Risks / Mitigations
+## Risks & Mitigations
 
 | Risk | Mitigation |
 |---|---|
-| Canvas hides section backgrounds or covers content | Canvas `z-index: 1`; content containers `z-index: 2`; header `z-index: 1000`; verify with screenshots |
-| Particle canvas blocks clicks | `pointer-events: none`; verify links/buttons |
-| Blob + particle field too busy | Compare screenshot; lower particle count only if needed and report |
-| Lighthouse < 90 due to 2.6MB/about image and CDN fonts | WebP derivatives, `width/height`, lazy loading, preconnect, eager hero |
-| Massive videos hurt project pages | `preload="none"` + poster; no re-encode |
-| Mobile menu overflow/scroll lock | `aria-expanded`, Escape, click-outside, body lock, resize close |
-| Reduced motion ignored | CSS media query + JS `matchMedia` guard + static particle draw |
-| Content drift during rewrite | Diff every section against the inventory before final commit |
-
-## Rollback
-
-- `main` is untouched and remains the Vercel production branch until a deliberate merge.
-- Every slice is a separate commit on `redesign/web3-theme`; revert one commit or abandon the branch.
-- Deployment is static; no database or server state to roll back.
+| FOUT (Flash of Unstyled Theme / Language) | Blocking inline script in `<head>` setting `data-theme` and applying language translations before initial paint. |
+| XSS through translations | Strict adherence to `textContent` and `setAttribute` exclusively. No `innerHTML` usage anywhere. |
+| Corrupt or manipulated localStorage values | Strict whitelist validation (`theme === 'dark' \|\| theme === 'light'`, `lang === 'en' \|\| lang === 'id'`). |
+| Inadvertent dark mode color shifts | CSS variable refactoring verified with pixel-level screenshot diffing before any light rules are activated. |
+| Particles reload or stutter when toggling theme | Dynamic color re-reading via custom event / observer without re-creating particle array or resetting `(x, y)` coordinates. |
+| Indonesian text overflows on narrow screens (375px) | Responsive verification for pill buttons, badges, navbars, and card titles with flex-wrap and clamp spacing. |

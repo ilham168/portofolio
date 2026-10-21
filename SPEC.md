@@ -1,277 +1,277 @@
-# Spec: Web3 Modern Redesign — Ilham Portfolio
+# Spec: Web3 Theme & Internationalization (Theme + i18n) — Ilham Portfolio
 
-> Status: **APPROVED — implementation in progress**.
-> Branch: `redesign/web3-theme` (created from `main` @ `a375262`)
+> Status: **SPECIFICATION PROPOSED — AWAITING USER CONFIRMATION**  
+> Branch: `feature/theme-i18n` (branched from `redesign/web3-theme`)  
+> Base URL / Root: `protfile/`  
+> Target Pages: `protfile/index.html`, `protfile/project2.html`, `protfile/project3.html`, `protfile/project4.html`, `protfile/project5.html`
 
-## Objective
+---
 
-Redesign the visual layer of Ilham's static portfolio into a modern Web3 aesthetic while preserving all existing content, section order, links, and imagery. Add a blue "antigravity" particle field on every page. The existing background is a hard constraint and must not change.
+## 1. Objective
+
+Enhance Ilham's Web3 portfolio with two production-grade client-side capabilities:
+1. **Feature A — Dark / Light Theme System**: Seamless toggle between the current Web3 dark theme and an accessible, modern light theme. The existing dark theme is preserved identically (zero visual deviation).
+2. **Feature B — Bilingual Internationalization (EN / ID)**: Native English and Indonesian language toggle across all 5 pages using a strict, zero-dependency translation dictionary. Prevents XSS by strictly avoiding `innerHTML` and preserving the original English HTML as fallback.
 
 Success means:
+- The existing dark theme (body `#0a0a0a`, cyan blobs, blue particles, glassmorphism) looks 100% identical to its current state.
+- Light theme is clean, readable, professional, and passes WCAG AA contrast (≥ 4.5:1 for body copy, ≥ 3.0:1 for large text/graphical elements).
+- Theme switch transitions smoothly (~220ms) without flash of unstyled theme (FOUT/FOIC) on initial page load, and respects `prefers-reduced-motion`.
+- Particles and background blobs dynamically adapt to the active theme without page reload and without resetting particle coordinates.
+- Language toggle switches all visible UI text, `<title>`, meta descriptions, `aria-label`, and `alt` attributes synchronously or before paint without page reload.
+- Full security hardening: `localStorage` values are strictly whitelisted (`"dark" | "light"`, `"en" | "id"`), all translation insertion uses `textContent` and `setAttribute` only, zero external libraries.
+- Responsive layout remains rock-solid at 375px, 768px, and 1280px in both themes and both languages.
 
-- The original dark background (colors, gradients, glow blobs) is visually unchanged.
-- Particles float above that background but behind readable/interactive content on all 6 pages.
-- Every section and project page feels like one consistent Web3 theme.
-- No content, contact detail, link, or project order changes without explicit approval.
-- Lighthouse Performance / Accessibility / Best Practices ≥ 90 (mobile preset) on the main page, and no regressions on project pages.
-- No console errors, broken links, or broken images.
+---
 
-## Scope
+## 2. Tech Stack & Commands
 
-### In scope
+- **Tech Stack**: Vanilla HTML5, CSS3 Custom Properties, Vanilla JavaScript (ES2020), Canvas 2D.
+- **Dependencies**: None (Google Fonts & Font Awesome CDN preserved; zero new npm packages or script tags).
+- **Storage**: `localStorage` (keys: `'theme'`, `'lang'`).
 
-- `protfile/style.css` — full visual redesign, single stylesheet.
-- `protfile/script.js` — navigation, scroll reveal, active section, mobile menu, subtle card tilt, existing CV notification behavior.
-- `protfile/particles.js` — new, vanilla Canvas 2D antigravity particles.
-- `protfile/index.html` — structure/class changes for the new layout; content text preserved.
-- `protfile/project2.html` … `project5.html` — replace inline CSS with shared stylesheet, same content, add particles and nav/back link.
-- Google Fonts: Space Grotesk (display), Inter (body, already in use), JetBrains Mono (labels/tags), with system fallbacks.
-- Optimized image derivatives (WebP) used via `<picture>` with original JPG/PNG fallbacks; originals are kept.
-- `SPEC.md`, `tasks/plan.md`, `tasks/todo.md`.
-
-### Out of scope (do not add)
-
-- Frameworks, build tools, npm dependencies, bundlers.
-- Real wallet/blockchain integration, fake transaction features, blog, contact form, CMS.
-- New sections, new projects, new copy, new contact channels.
-- Replacing or deleting any original asset.
-- Changing the deploy setup (site stays static in `protfile/`).
-- Three.js, tsparticles, GSAP, or any animation library.
-
-## Background Contract (must not change)
-
-Read from the current CSS:
-
-| Element | Current background | Action |
-|---|---|---|
-| `body` | `#0a0a0a` | Keep exactly |
-| `.about` | `#111111` | Keep exactly |
-| `.services` | `#111111` | Keep exactly |
-| `.projects` | `#0a0a0a` | Keep exactly |
-| `.home` | radial cyan glow `rgba(0,212,255,.03)` | Keep exactly |
-| `.home::before` | blurred cyan blob, `float 6s` | Keep exactly |
-| `.services::before` | blurred cyan blob, `float 8s` | Keep exactly |
-| `.projects::before` | blurred cyan blob, `float 10s reverse` | Keep exactly |
-| Project pages | `#0f0f0f` | Keep exactly |
-
-Rules:
-
-- No full-page overlay, tint, scrim, or background image may be added on top of these.
-- The canvas is transparent and draws only particles.
-- Stacking order: section background/decor → particles canvas → section content → sticky header.
-- Existing decorative blobs are retained; the particle layer sits above them.
-- New blue accents (`#3b82f6`, `#60a5fa`) are for text, borders, buttons, glows, and particles — not for replacing the background.
-
-## Design Tokens
-
-```css
-:root {
-  /* Existing background tokens stay unchanged */
-  --bg-primary: #0a0a0a;
-  --bg-secondary: #111111;
-  --bg-tertiary: #1a1a1a;
-
-  /* Web3 blue system */
-  --blue-300: #93c5fd;
-  --blue-400: #60a5fa;
-  --blue-500: #3b82f6;
-  --blue-600: #2563eb;
-  --cyan-400: #22d3ee;
-  --violet-400: #a78bfa;
-
-  --accent-primary: #60a5fa;   /* text accents, 7.79:1 on #0a0a0a */
-  --accent-fill: #3b82f6;      /* fills; pair with --on-accent */
-  --on-accent: #04101f;        /* 5.2:1 on #3b82f6 */
-  --text-primary: #f8fafc;     /* 18.9:1 */
-  --text-secondary: #b6c2d2;   /* 10.9:1 */
-  --text-muted: #94a3b8;       /* 7.7:1 */
-
-  --gradient-text: linear-gradient(100deg, #60a5fa 0%, #22d3ee 55%, #a78bfa 100%);
-  --gradient-fill: linear-gradient(135deg, #2563eb 0%, #3b82f6 55%, #22d3ee 130%);
-
-  --glass-bg: rgba(148, 163, 184, 0.06);
-  --glass-bg-strong: rgba(15, 23, 42, 0.62);
-  --glass-border: rgba(148, 163, 184, 0.16);
-  --border-accent: rgba(96, 165, 250, 0.28);
-  --glow-blue: 0 0 40px rgba(59, 130, 246, 0.22);
-  --glow-blue-strong: 0 20px 60px rgba(37, 99, 235, 0.28);
-
-  --font-display: 'Space Grotesk', 'Inter', system-ui, sans-serif;
-  --font-body: 'Inter', system-ui, sans-serif;
-  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
-
-  --radius: 18px;
-  --radius-pill: 999px;
-  --transition: 220ms cubic-bezier(0.2, 0.7, 0.2, 1);
-}
-```
-
-Contrast notes: body text uses `--text-secondary` or lighter; never `#555` on dark. Blue text on dark uses `#60a5fa` or `#93c5fd`. Dark text is used on blue-filled buttons.
-
-## Particles Specification (`particles.js`)
-
-- One `<canvas id="particle-field">`, `position: fixed; inset: 0; width/height: 100%; pointer-events: none; z-index: 1;`.
-- Transparent canvas; no CSS background. Content containers get `position: relative; z-index: 2`; header stays `z-index: 1000`.
-- Count: `clamp(round(width * height / 9000), 24, 150)`; cap 60 when `innerWidth <= 768`; reduce to ~35 static particles under reduced motion.
-- DPR: `min(devicePixelRatio, 2)`.
-- Particle model: position, velocity, base drift, wobble phase/amplitude, size 1–3px, opacity 0.15–0.6, shape dot (≈70%) or dash (≈30%, length 4–10px). Rotation follows velocity direction.
-- Palette: `#2563eb`, `#3b82f6`, `#60a5fa`, occasional `#22d3ee`.
-- Motion: slow random drift + sinusoidal wobble; wrap around edges with a margin.
-- Pointer repel: radius 140px (desktop), force eases in/out; particle returns to its drift after leaving radius. `pointermove` on desktop, `touchmove` with `{ passive: true }` on touch; no pointer interaction when reduced motion is active.
-- Performance: one `requestAnimationFrame` loop; no per-frame object/array allocation; pause on `visibilitychange` (hidden); debounce resize ~180ms; no shadowBlur per particle; target 60fps.
-- Accessibility: `prefers-reduced-motion: reduce` → draw a static field once, no rAF, no pointer listeners. Canvas is `aria-hidden="true"` and never captures clicks.
-- Loaded on `index.html` and `project2.html`–`project5.html`.
-
-## Visual / Layout Direction
-
-### Shared
-
-- Sticky blurred header, pill nav, active-section highlight; hamburger button (real `<button>` with `aria-expanded`) under 768px.
-- Section labels in mono, e.g. `// 01 — about`.
-- Terminal/on-chain details: `0x…` hash-style project IDs, token-style tech chips, `● Open to work` pulsing status badge.
-- Glass cards: translucent, 1px border, `backdrop-filter: blur(...)`, blue glow on hover/focus.
-- Text gradient for main headings; solid accessible colors for body copy.
-- Scroll reveal via IntersectionObserver using CSS classes; stagger with `--delay`; disabled under reduced motion.
-- Subtle pointer tilt on project cards (fine pointers only, disabled under reduced motion).
-- Focus-visible rings (`2px solid #93c5fd`, 3px offset) on all interactive elements.
-- All existing links get correct `rel="noopener noreferrer"` when `target="_blank"`.
-- Motion budget: CSS transitions 180–300ms; no competing infinite animations except the existing background blobs and the particle field.
-
-### Page-by-page
-
-1. **Home** — hero grid; status badge; gradient "Ilham"; typewriter subtitle preserved; existing description verbatim; Hire Me / Download CV; social icons; profile photo with three floating badges retained.
-2. **About** — label, gradient title, existing three paragraphs, Education/Location glass cards, Download CV.
-3. **Services** — five cards, numbered `0x01`–`0x05`, existing icon/title/description/tags.
-4. **Projects** — six cards, hash-style ID, existing image/title/description/tags/links, hover overlay with demo + GitHub actions.
-5. **Contact** — five contact items in glass cards; all emails/phone/URLs verbatim.
-6. **Project detail pages** — shared navbar (brand + back to home + Let's Talk), label, title, description, screenshot grid, video, existing links. Content verbatim. Videos get `preload="metadata"` and poster images.
-
-## Content Invariants
-
-- All headings, paragraphs, badges, tags, email, phone, URLs, and project order stay as in the current files.
-- Images are reused, never deleted. Optimized derivatives may be added and referenced with original fallbacks.
-- The existing typewriter professions array is preserved.
-- "Download CV" currently has no file and shows a "coming soon" notification; keep that behavior unless told otherwise.
-- No name/typo changes until approved (see Open Questions).
-
-## Tech Stack
-
-- HTML5, CSS3, vanilla JavaScript (ES2020), Canvas 2D.
-- Google Fonts CSS (Space Grotesk, Inter, JetBrains Mono) + existing Font Awesome CDN.
-- No package.json, no build step, no framework.
-
-## Commands
+### Commands
 
 ```bash
-# Serve the site locally (repo root)
-npx serve protfile
-# or
+# Serve the site locally
 python3 -m http.server 4173 -d protfile
+# or
+npx serve protfile
 
 # Syntax check
 node --check protfile/particles.js
 node --check protfile/script.js
+node --check protfile/i18n.js
 
-# Lighthouse (mobile) against local server
-npx lighthouse http://localhost:3000/index.html --preset=desktop --view
-npx lighthouse http://localhost:3000/index.html --form-factor=mobile --view
+# Automated browser check & screenshot via Google Chrome
+"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless --disable-gpu --screenshot=audit.png http://127.0.0.1:4173/index.html
 ```
 
-## Project Structure
+---
+
+## 3. Project Structure
 
 ```text
-SPEC.md                    # this spec
-tasks/plan.md              # implementation plan
-tasks/todo.md              # verifiable task list
+SPEC.md                         # This specification
+tasks/plan.md                   # Step-by-step implementation plan
+tasks/todo.md                   # Verifiable checklist
 protfile/
-  index.html
-  project2.html … project5.html
-  style.css                # single stylesheet for all pages
-  script.js                # main interactions (page-aware, no-ops when absent)
-  particles.js             # canvas particle field
-  images/                  # existing assets (kept)
-  images/optimized/        # new WebP derivatives (originals remain)
+  index.html                    # Main landing page (EN fallback + i18n attributes + theme anti-flash)
+  project2.html … project5.html # Detail pages (EN fallback + i18n attributes + theme anti-flash)
+  style.css                     # Tokens, dark (:root) and light ([data-theme="light"]) themes
+  script.js                     # Main portfolio logic + UI interactions
+  particles.js                  # Particle canvas (reads CSS variables dynamically on theme change)
+  i18n.js                       # Bilingual dictionary (EN & ID) + translation engine
+  images/                       # Existing and optimized assets
 ```
 
-## Code Style
+---
 
-```js
-const COUNT_PER_AREA = 9000;
+## 4. Feature A: Dark / Light Theme System Specification
 
-function createParticle(width, height) {
-  return {
-    x: Math.random() * width,
-    y: Math.random() * height,
-    vx: (Math.random() - 0.5) * 0.24,
-    vy: (Math.random() - 0.5) * 0.24,
-    size: 1 + Math.random() * 2,
-    alpha: 0.15 + Math.random() * 0.45,
-    dash: Math.random() < 0.3,
-    angle: Math.random() * Math.PI * 2,
-    phase: Math.random() * Math.PI * 2
-  };
-}
+### 4.1 Anti-Flash Execution
+To completely eliminate white/dark flashes during initial page load:
+A blocking inline script is placed in the `<head>` of all HTML files before stylesheets:
+```html
+<script>
+  (function() {
+    try {
+      var savedTheme = localStorage.getItem('theme');
+      var theme = (savedTheme === 'light' || savedTheme === 'dark') ? savedTheme : null;
+      if (!theme) {
+        theme = window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+      }
+      document.documentElement.setAttribute('data-theme', theme);
+      document.documentElement.style.colorScheme = theme;
+    } catch (e) {}
+  })();
+</script>
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#0a0a0a">
 ```
+When theme toggles, `<meta name="theme-color">` is updated: `#0a0a0a` (dark) / `#f8fafc` (light).
 
-- 2-space indent in JS, 4-space in CSS/HTML to match existing files? → **Decision: keep 4 spaces in CSS/HTML, 4 in JS to match current files.**
-- `const`/`let`, no globals beyond one IIFE per file, no inline event handlers.
-- CSS custom properties for every color/radius/timing; no one-off magic colors.
-- Prefer existing utility classes and one shared card pattern.
+### 4.2 Proposed Light Theme Palette & Contrast Matrix
 
-## Testing / Verification Strategy
+The dark theme retains all current token values exactly. The proposed light theme overrides tokens under `[data-theme="light"]`:
 
-No automated test suite exists. Verification is manual + Lighthouse:
+| Token | Dark (Current - Preserved) | Proposed Light | Background Pair | Contrast Ratio | WCAG Compliance |
+|---|---|---|---|---|---|
+| `--bg-primary` | `#0a0a0a` | `#f8fafc` (slate-50) | Body background | — | — |
+| `--bg-secondary` | `#111111` | `#ffffff` (pure white) | About/Services cards | — | — |
+| `--bg-tertiary` | `#1a1a1a` | `#f1f5f9` (slate-100) | Inner card containers | — | — |
+| `--text-primary` | `#f8fafc` | `#0f172a` (slate-900) | on `#ffffff` / `#f8fafc` | **15.6:1** | AAA (Pass) |
+| `--text-secondary` | `#b6c2d2` | `#475569` (slate-600) | on `#ffffff` / `#f8fafc` | **7.0:1** | AAA (Pass) |
+| `--text-muted` | `#94a3b8` | `#64748b` (slate-500) | on `#ffffff` | **4.6:1** | AA (Pass) |
+| `--accent-primary` | `#60a5fa` | `#1d4ed8` (blue-700) | on `#ffffff` (text links) | **7.0:1** | AAA (Pass) |
+| `--accent-secondary`| `#22d3ee` | `#0284c7` (sky-600) | on `#ffffff` | **4.8:1** | AA (Pass) |
+| `--accent-fill` | `#3b82f6` | `#2563eb` (blue-600) | Button background | — | — |
+| `--on-accent` | `#04101f` | `#ffffff` (pure white) | on `#2563eb` fill | **4.6:1** | AA (Pass) |
+| `--border-accent` | `rgba(96, 165, 250, 0.28)` | `rgba(37, 99, 235, 0.35)` | Accent borders | — | Graphic AA |
+| `--glass-bg` | `rgba(148, 163, 184, 0.06)` | `rgba(255, 255, 255, 0.75)` | Glass cards | — | — |
+| `--glass-bg-strong` | `rgba(15, 23, 42, 0.62)` | `rgba(255, 255, 255, 0.92)` | Modals / mobile menu | — | — |
+| `--glass-border` | `rgba(148, 163, 184, 0.16)` | `rgba(203, 213, 225, 0.8)` | Card borders (`#cbd5e1`) | — | Graphic AA |
+| `--shadow-card` | `0 20px 50px rgba(0,0,0,0.34)` | `0 12px 32px rgba(15, 23, 42, 0.06)` | Elevated cards | — | — |
+| `--shadow-hover` | `0 30px 70px rgba(0,0,0,0.46)` | `0 20px 40px rgba(37, 99, 235, 0.12)` | Hover state | — | — |
+| `--header-bg` | `rgba(10, 10, 10, 0.68)` | `rgba(255, 255, 255, 0.82)` | Header backdrop blur | — | — |
+| `--header-scrolled`| `rgba(10, 10, 10, 0.90)` | `rgba(255, 255, 255, 0.96)` | Scrolled header | — | — |
 
-1. `node --check` both JS files.
-2. Serve locally, load all 6 pages at 375px, 768px, 1280px.
-3. Check console errors, failed requests, broken images/links (script-assisted crawl).
-4. Confirm background pixels/colors match the original (screenshot comparison of each section).
-5. Confirm particles: visible, pointer repel, touch repel, pause on tab hide, reduced-motion static mode, canvas does not block clicks.
-6. Measure FPS via a temporary `requestAnimationFrame` counter in DevTools; target ~60fps.
-7. Lighthouse mobile + desktop on `index.html`; spot-check project pages.
-8. Verify every content string against the inventory (manual diff).
+### 4.3 Blob & Dynamic Element Behavior
+- **Cyan Background Blobs (`.home::before`, `.services::before`, `.projects::before`)**:
+  - In dark mode: `rgba(0, 212, 255, 0.1)` with 6s/8s/10s floats (unchanged).
+  - In light mode: reduce opacity via CSS variable `--blob-opacity: 0.25` or `--blob-color: rgba(6, 182, 212, 0.035)` so the ambient glow is subtle and does not cause discoloration.
+- **Particles (`particles.js`)**:
+  - Expose `--particle-c1` through `--particle-c4` in CSS variables, or provide light/dark palette arrays:
+    - Dark palette: `['#2563eb', '#3b82f6', '#60a5fa', '#60a5fa', '#22d3ee']`, alpha range `0.18–0.58`.
+    - Light palette: `['#1d4ed8', '#2563eb', '#0284c7', '#3b82f6']`, alpha range `0.35–0.75` (deeper blue, higher opacity).
+  - On theme toggle: `particles.js` detects the theme change via a MutationObserver or a dispatched custom event `themechange`, re-reads the palette, and smoothly transitions particle color and alpha **without recreating the particle array or resetting particle coordinates**.
 
-## Boundaries
+### 4.4 Smooth Transitions
+- A transition class `.theme-transitioning *` is added during manual toggling (`transition: background-color 260ms ease, border-color 260ms ease, color 260ms ease, fill 260ms ease;`) and removed after 300ms.
+- Transitions are skipped entirely on initial load and under `@media (prefers-reduced-motion: reduce)`.
 
-- **Always:** preserve content, links, images, section order, and background; verify in browser before moving on; keep commits atomic.
-- **Ask first:** renaming title/brand/alt text; fixing "Calender"; hiding project 4/5 GitHub actions; adding/removing any link; changing the Vercel root directory; adding any dependency.
-- **Never:** replace the background; delete assets; add wallet/blockchain functionality; add frameworks/libraries; commit secrets; force-push; push to `main`.
+---
 
-## Acceptance Criteria
+## 5. Feature B: Bilingual Internationalization (EN / ID) Specification
 
-- [ ] Original background colors/gradients/blobs unchanged on all pages.
-- [ ] Blue antigravity particles render above the background, below content, on all 6 pages.
-- [ ] Particles react to pointer/touch, return smoothly, and run ~60fps; no click interception.
-- [ ] `prefers-reduced-motion` shows a static/minimal field and disables UI motion.
-- [ ] All sections and project pages use the same Web3 visual system.
-- [ ] Responsive at 375 / 768 / 1280 without overflow or overlap.
-- [ ] No console errors, broken links, or broken images.
-- [ ] Lighthouse mobile: Performance / Accessibility / Best Practices ≥ 90 on `index.html`.
-- [ ] Content inventory is unchanged (except explicitly approved edits).
-- [ ] `SPEC.md`, `tasks/plan.md`, `tasks/todo.md` committed; local run instructions documented.
+### 5.1 Architecture & Dictionary Design
+- A standalone, self-executing script `protfile/i18n.js` is loaded on all pages.
+- Dictionary structure:
+```javascript
+const TRANSLATIONS = {
+    en: {
+        nav: { home: "Home", about: "About", services: "Services", projects: "Projects", contact: "Contact", cta: "Let's Talk", ... },
+        hero: { label: "// 01 — home", status: "Open to work", greeting: "👋 Hello there!", ... },
+        professions: ["Exploring Backend Tech", "Aspiring AI Engineer", "Never Stop Learning "],
+        ...
+    },
+    id: {
+        nav: { home: "Beranda", about: "Tentang", services: "Layanan", projects: "Proyek", contact: "Kontak", cta: "Hubungi Saya", ... },
+        hero: { label: "// 01 — beranda", status: "Terbuka untuk kerja", greeting: "👋 Halo semua!", ... },
+        professions: ["Mendalami Teknologi Backend", "Calon AI Engineer", "Terus Belajar Tanpa Henti "],
+        ...
+    }
+};
+```
+- Flat dot-notation mapping (e.g. `t('hero.greeting')` or `t('nav.home')`).
+- Fallback: Missing key in Indonesian falls back to English dictionary; missing in both falls back to existing DOM text with dev-mode `console.warn`.
 
-## Approved Decisions (2026-10-19)
+### 5.2 Element Markup Strategy
+- Text nodes: `data-i18n="key"` (e.g., `<h2 data-i18n="about.title">About Me</h2>`).
+- HTML Attributes: `data-i18n-attr="attr1:key1,attr2:key2"`
+  - Examples:
+    - `<img ... data-i18n-attr="alt:hero.photoAlt">`
+    - `<button ... data-i18n-attr="aria-label:nav.menuToggleAria">`
+    - `<a ... data-i18n-attr="aria-label:contact.waAria">`
+- Document Metadata:
+  - `<html lang="en">` updates to `lang="id"`
+  - `<title>` updates via `t('meta.title')`
+  - `<meta name="description">` updates via `t('meta.description')`
 
-1. **Title:** main page `<title>` becomes exactly `Portofolio Ilham`; navbar brand stays `ilham.`. Detail pages use `My Projects – Portofolio Ilham`.
-2. **Alt text:** "Asep" → "Ilham" (both hero and about images).
-3. **Typo:** "Calender" → "Calendar" in `index.html` and `project5.html`.
-4. **Project 1 image:** `Cleveroad1.jpg` confirmed correct; keep.
-5. **GitHub links:** hide GitHub actions for project 4 and 5; never invent URLs.
-6. **Background motion:** keep cyan blobs and blue particles together at normal density. If it looks too busy or heavy, reduce particle density and report it.
-7. **CV:** keep Download CV buttons with the "coming soon" notification.
-8. **Vercel:** root directory is `protfile/`; deployment structure unchanged.
-9. **WebP derivatives:** add under `images/optimized/`; originals unchanged; resize to ~800–1200px display size (not format-only); use `<picture>` with original fallback; add width/height; lazy-load below-hero images only (hero stays eager).
-10. **Videos:** `testchat.mp4` and the other videos must not be re-encoded. Use `preload="none"` + poster, no autoplay. Ask before any re-encode.
-11. **Cleanup:** fix the stray `</a>` in `index.html` and the low-contrast contact/title styles as part of the visual pass.
+### 5.3 Security Hardening (XSS Prevention)
+- **Zero `innerHTML`**: Translation replacement strictly uses `el.textContent = translatedText` and `el.setAttribute(attr, translatedVal)`.
+- If a sentence requires nested elements (such as links or styled badges), the DOM structure is split into distinct sibling elements with their own `data-i18n` keys.
+- **Whitelist Validation**:
+  ```javascript
+  const rawLang = localStorage.getItem('lang');
+  const lang = (rawLang === 'en' || rawLang === 'id') ? rawLang : (navigator.language.startsWith('id') ? 'id' : 'en');
+  ```
+  Unrecognized values in `localStorage` are safely ignored.
 
-## Assumptions I'm Making
+### 5.4 Translation Guidelines (Natural & Professional Indonesian)
+- Tone: Professional, warm, fluent, using **"saya"** (never "aku").
+- Technical terminology preserved in standard English: *Machine Learning, Deep Learning, Computer Vision, Artificial Intelligence, Neural Network, Real-Time, Framework, Cloud*.
+- Tech tags (Python, OpenCV, TensorFlow, Llama 3, ChromaDB, etc.) and university/place names (*Universitas Teknologi Digital Indonesia, Banguntapan, Bantul, Yogyakarta*) remain verbatim.
 
-1. The site is deployed as static files with `protfile/` as the web root.
-2. The dark background is intentional and must be preserved pixel-for-pixel; "background" includes the cyan glow blobs.
-3. Content is English/Indonesian as-is; no copy editing beyond the approved items above.
-4. Font Awesome stays; no icon-library migration.
-5. Adding Google Fonts and image derivatives is acceptable; no JS libraries.
-6. "Download CV" remains a non-functional placeholder with the current notification until a CV exists.
-7. Project pages may be restructured for shared styling as long as their text, media, links, and order stay the same.
-8. Particle color may shift to blue while the existing background glows stay cyan; the mix is intentional.
-9. Lighthouse/Playwright will only be reported as verified if actually executed; otherwise a manual checklist is provided.
+---
+
+## 6. Navbar UI & Interaction Design
+
+### Desktop & Mobile Controls
+In `.navbar` (desktop) and `.nav-menu` (mobile):
+1. **Language Toggle Pill**:
+   - Layout: `[ EN | ID ]`
+   - Active language has `aria-pressed="true"`, bold weight, and a subtle glowing pill background.
+   - Inactive button has `aria-pressed="false"`.
+2. **Theme Toggle Button**:
+   - A round glass button containing Sun (`fa-sun`) and Moon (`fa-moon`) icons.
+   - Smooth rotation / morph transition (~250ms cubic-bezier).
+   - `aria-label` dynamically updates based on language and state:
+     - Dark mode: "Switch to light theme" / "Ganti ke tema terang"
+     - Light mode: "Switch to dark theme" / "Ganti ke tema gelap"
+3. Fully accessible via keyboard (`Tab`, `Space`, `Enter`) with prominent focus rings (`var(--focus-ring)`).
+
+---
+
+## 7. Testing & Verification Strategy
+
+1. **Static Analysis**:
+   - `node --check protfile/particles.js`
+   - `node --check protfile/script.js`
+   - `node --check protfile/i18n.js`
+2. **Automated Headless Browser Audit** (Google Chrome 155):
+   - Capture screenshots at 375px (mobile), 768px (tablet), and 1280px (desktop) for both themes (Dark & Light) and both languages (EN & ID).
+   - Verify zero console errors and zero failed network requests.
+   - Verify that localStorage theme and language persist across simulated page reloads.
+   - Verify that DOM contains no `undefined` or missing key strings.
+3. **Contrast Verification**:
+   - Verify all text/background combinations meet WCAG AA contrast ratio (≥ 4.5:1).
+4. **Motion Verification**:
+   - Test `prefers-reduced-motion`: verify instant theme change without CSS color transitions and static particle drawing.
+
+---
+
+## 8. Boundaries
+
+- **Always**:
+  - Preserve the exact look and pixel feel of the dark theme.
+  - Preserve original English copy in HTML as the baseline and fallback.
+  - Use `textContent` and `setAttribute` exclusively (zero `innerHTML`).
+  - Whitelist all `localStorage` reads.
+  - Test at 375px, 768px, and 1280px.
+- **Ask First**:
+  - Changing any project names or core identity links.
+  - Introducing third-party libraries or new build systems.
+- **Never**:
+  - Alter the existing dark mode background colors or blob positions.
+  - Use Google Translate or external translation APIs.
+  - Render raw HTML strings from translation dictionaries.
+  - Commit untested code or claim verification without empirical proof.
+
+---
+
+## 9. Acceptance Criteria
+
+- [ ] Dark theme matches the current design 100% identically with zero regressions.
+- [ ] Light theme is visually polished, modern, consistent, and passes WCAG AA contrast.
+- [ ] Theme toggle and Language toggle work reliably in desktop navbar and mobile drawer across all 5 pages (`index.html`, `project2.html`–`project5.html`).
+- [ ] No flash of wrong theme (FOUT) or wrong language on refresh.
+- [ ] Selections persist across browser refresh and navigation across detail pages via `localStorage`.
+- [ ] Particles adapt color and opacity smoothly on theme toggle without canvas reload or position reset.
+- [ ] Cyan background blobs soften in light theme and remain clean.
+- [ ] All UI texts, titles, descriptions, aria-labels, and alt texts translate accurately to natural, professional Indonesian.
+- [ ] Typewriter text switches language and rotates translated phrases seamlessly.
+- [ ] Download CV toast notification appears in the active language.
+- [ ] Zero horizontal overflow or layout breakage at 375px, 768px, and 1280px.
+- [ ] No console errors, no XSS vectors, and clean execution across all pages.
+
+---
+
+## 10. Assumptions I'm Making
+
+1. **Target Pages**: The portfolio consists of 5 HTML files: `protfile/index.html`, `protfile/project2.html`, `protfile/project3.html`, `protfile/project4.html`, and `protfile/project5.html`.
+2. **Translation Storage**: Storing dictionary data directly inside `protfile/i18n.js` is preferred over separate JSON files, because it enables instantaneous, synchronous translation in `<head>` without extra network roundtrips, CORS restrictions, or FOUT (flash of untranslated text).
+3. **Download CV Notification**: The CV notification remains a toast message ("CV download will be available soon!" / "Unduh CV akan segera tersedia!").
+4. **Default Preference Detection**: If no choice is stored in `localStorage`, theme follows `prefers-color-scheme` and language follows `navigator.language` (`id` for Indonesian, `en` for all others).
+5. **Detail Pages Header**: Project detail pages (`project2–5.html`) will include the theme and language toggles in their header navigation so users can change them from any page.
+6. **Hardcoded Color Refactoring**: Refactoring hardcoded colors in `style.css` to CSS variables will precede theme addition, with screenshot validation ensuring the dark theme remains bit-for-bit visually identical.
+
+---
+
+## 11. Questions for Confirmation
+
+1. **Tema awal**: Apakah Anda setuju tema awal mendeteksi preferensi sistem (`prefers-color-scheme`), atau preferensi default harus selalu mulai dari **dark**?
+2. **Bahasa awal**: Apakah Anda setuju bahasa awal mendeteksi bahasa browser (`navigator.language` id* → ID, lainnya → EN), atau default harus selalu **Inggris**?
+3. **Palet light**: Apakah palet light yang diusulkan pada tabel 4.2 di atas (latar slate-50 `#f8fafc` / `#ffffff`, teks slate-900 `#0f172a`, aksen biru `#2563eb`, border halus `#cbd5e1`) sudah sesuai selera Anda?
+4. **Blob cyan di tema light**: Apakah Anda setuju blob cyan tetap tampil dengan opasitas rendah (`~0.035` atau opasitas `25%` dari normal) agar memberi sentuhan estetis lembut tanpa membuat latar terlihat kotor?
+5. **Teks teknis di project2–5**: Apakah penjelasan teknis panjang pada halaman `project2.html` hingga `project5.html` diterjemahkan lengkap ke dalam kedua bahasa (EN & ID), atau hanya judul dan ringkasannya? *(Rekomendasi saya: terjemahkan lengkap dengan istilah teknis tetap dalam bahasa Inggris baku agar pengalaman bilingual terasa utuh dan profesional).*
