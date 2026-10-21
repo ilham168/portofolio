@@ -1,11 +1,11 @@
 # Task List — Theme & i18n
 
 ## Slice 1 — Refactor hardcoded CSS colors to variables
-- [ ] Refactor hardcoded background, border, text, card, and glow colors in `protfile/style.css` to CSS variables in `:root`.
+- [x] Refactor hardcoded background, border, text, card, and glow colors in `protfile/style.css` to CSS variables in `:root`.
   - Acceptance: Dark theme values remain bit-for-bit identical to current production values.
   - Verify: Chrome headless screenshot diff comparing before and after on index.html.
   - Files: `protfile/style.css`
-- [ ] Commit Slice 1.
+- [x] Commit Slice 1.
 
 ## Slice 2 — Theme toggle UI, localStorage, and anti-flash
 - [ ] Add inline anti-flash script in `<head>` and meta color-scheme/theme-color to all 5 HTML files.
