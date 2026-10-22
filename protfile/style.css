@@ -193,7 +193,9 @@
     --on-accent: #ffffff;
     --accent-gradient: linear-gradient(100deg, #1d4ed8 0%, #0284c7 55%, #7c3aed 100%);
     --accent-gradient-hover: linear-gradient(100deg, #2563eb 0%, #0369a1 55%, #6d28d9 100%);
-    --gradient-fill: linear-gradient(135deg, #1d4ed8 0%, #2563eb 55%, #0284c7 130%);
+    /* Final stop is sky-700 (#0369a1) so white --on-accent text keeps >= 4.5:1
+       on every stop of the fill (sky-600 #0284c7 only reaches 4.10:1). */
+    --gradient-fill: linear-gradient(135deg, #1d4ed8 0%, #2563eb 55%, #0369a1 130%);
 
     --border-accent: rgba(37, 99, 235, 0.28);
     --glass-bg: rgba(255, 255, 255, 0.82);

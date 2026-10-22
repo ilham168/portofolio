@@ -119,7 +119,9 @@
 
         for (const particle of particles) {
             const currentAlpha = Math.max(0, Math.min(1, particle.alpha));
-            const colorStyle = `rgba(${particle.r | 0}, ${particle.g | 0}, ${particle.b | 0}, ${currentAlpha.toFixed(2)})`;
+            // Alpha is written at full precision so the dark theme renders exactly
+            // like the original globalAlpha-based implementation.
+            const colorStyle = `rgba(${particle.r | 0}, ${particle.g | 0}, ${particle.b | 0}, ${currentAlpha})`;
             ctx.strokeStyle = colorStyle;
             ctx.fillStyle = colorStyle;
 

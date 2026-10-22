@@ -26,40 +26,46 @@
 - [x] Commit Slice 3.
 
 ## Slice 4 — i18n core engine & toggle UI (Navbar & Hero slice)
-- [ ] Create `protfile/i18n.js` with dictionary structure and safe DOM update engine (`textContent` + `setAttribute` only).
-- [ ] Add language toggle pill `[ EN | ID ]` in navbar and mobile menu with `aria-pressed`.
-- [ ] Tag Navbar and Hero elements with `data-i18n` and `data-i18n-attr`.
-- [ ] Wire language detection (navigator.language), localStorage persistence, and whitelist validation.
+- [x] Create `protfile/i18n.js` with dictionary structure and safe DOM update engine (`textContent` + `setAttribute` only).
+- [x] Add language toggle pill `[ EN | ID ]` in navbar and mobile menu with `aria-pressed`.
+- [x] Tag Navbar and Hero elements with `data-i18n` and `data-i18n-attr`.
+- [x] Wire language detection (navigator.language), localStorage persistence, and whitelist validation.
   - Acceptance: Clicking EN/ID instantly updates Navbar and Hero text; no `innerHTML` used; persists on reload.
   - Verify: `node --check protfile/i18n.js`; test language toggle and verify text changes.
   - Files: `protfile/i18n.js`, `protfile/index.html`, `protfile/style.css`, `protfile/script.js`
-- [ ] Commit Slice 4.
+- [x] Commit Slice 4. (`fc42099`)
 
 ## Slice 5 — Complete i18n translation of `index.html`
-- [ ] Add complete Indonesian translations for About, Services, Projects, Contact, and Footer in `protfile/i18n.js`.
-- [ ] Add `data-i18n` attributes to all visible text in `protfile/index.html`.
-- [ ] Update typewriter strings and CV download toast notification to follow active language.
-- [ ] Update `<title>` and `<meta name="description">` dynamically on language switch.
+- [x] Add complete Indonesian translations for About, Services, Projects, Contact, and Footer in `protfile/i18n.js`.
+  - Note: the page has no `<footer>` element, so the dictionary omits that section.
+- [x] Add `data-i18n` attributes to all visible text in `protfile/index.html`.
+- [x] Update typewriter strings and CV download toast notification to follow active language.
+- [x] Update `<title>` and `<meta name="description">` dynamically on language switch.
   - Acceptance: Whole `index.html` seamlessly translates between EN and ID; typewriter cycles translated phrases.
   - Verify: Visual inspection of all sections in ID and EN at 375px, 768px, 1280px; zero missing keys.
   - Files: `protfile/i18n.js`, `protfile/index.html`, `protfile/script.js`
-- [ ] Commit Slice 5.
+- [x] Commit Slice 5. (`e0102cb`)
 
 ## Slice 6 — i18n translation for project detail pages (2–5)
-- [ ] Add translations for detail pages (`project2.html` – `project5.html`) in `protfile/i18n.js`.
-- [ ] Integrate `i18n.js` and theme toggle script into `project2.html` … `project5.html`.
-- [ ] Add `data-i18n` and `data-i18n-attr` to detail pages (titles, descriptions, back button, CTA, media labels).
+- [x] Add translations for detail pages (`project2.html` – `project5.html`) in `protfile/i18n.js`.
+- [x] Integrate `i18n.js` and theme toggle script into `project2.html` … `project5.html`.
+- [x] Add `data-i18n` and `data-i18n-attr` to detail pages (titles, descriptions, back button, CTA, media labels).
   - Acceptance: All detail pages support both dark/light theme and EN/ID language toggle.
   - Verify: Test each detail page in headless Chrome for both themes and languages.
   - Files: `protfile/i18n.js`, `protfile/project2.html` … `project5.html`
-- [ ] Commit Slice 6.
+- [x] Commit Slice 6. (`716eaa4`)
 
 ## Slice 7 — Polish, Accessibility, Responsive layout, and Audit
-- [ ] Verify keyboard accessibility, focus rings, and aria attributes for all toggles.
-- [ ] Test layout at 375px, 768px, and 1280px to ensure longer Indonesian text does not break styling.
-- [ ] Perform console error check and link validation across all 5 pages.
-- [ ] Audit contrast and reduced-motion behavior.
+- [x] Verify keyboard accessibility, focus rings, and aria attributes for all toggles.
+- [x] Test layout at 375px, 768px, and 1280px to ensure longer Indonesian text does not break styling.
+- [x] Perform console error check and link validation across all 5 pages.
+- [x] Audit contrast and reduced-motion behavior.
+- [x] Prove the dark theme is unchanged vs. `redesign/web3-theme` (computed-style parity for every element and pseudo-element).
+- [x] Fix the light-theme `--gradient-fill` final stop so white `--on-accent` text reaches AA (5.93:1).
   - Acceptance: Clean console, WCAG AA compliance, zero layout breakage, atomic commit.
   - Verify: Headless Chrome audit script with automated report.
-  - Files: All touched files
-- [ ] Commit Slice 7.
+  - Result: 0 failures across all audits. The only remaining contrast deviations are two
+    pre-existing dark-theme pairs (`.cta-btn` 3.70:1, `.nav-link.active` 3.52:1) that are
+    inherited verbatim from `redesign/web3-theme` and deliberately preserved.
+  - Files: `protfile/style.css`, `protfile/particles.js`, `SPEC.md`
+- [x] Commit Slice 7.

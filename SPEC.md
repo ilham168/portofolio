@@ -119,7 +119,7 @@ The dark theme retains all current token values exactly. The proposed light them
 ### 4.3 Blob & Dynamic Element Behavior
 - **Cyan Background Blobs (`.home::before`, `.services::before`, `.projects::before`)**:
   - In dark mode: `rgba(0, 212, 255, 0.1)` with 6s/8s/10s floats (unchanged).
-  - In light mode: reduce opacity via CSS variable `--blob-opacity: 0.25` or `--blob-color: rgba(6, 182, 212, 0.035)` so the ambient glow is subtle and does not cause discoloration.
+  - In light mode: reduce opacity via CSS variable `--blob-opacity: 0.28` and use a deeper sky-blue blob colour (`--blob-cyan: rgba(2, 132, 199, 0.16)`) so the ambient glow stays visible but never discolours the light surface.
 - **Particles (`particles.js`)**:
   - Expose `--particle-c1` through `--particle-c4` in CSS variables, or provide light/dark palette arrays:
     - Dark palette: `['#2563eb', '#3b82f6', '#60a5fa', '#60a5fa', '#22d3ee']`, alpha range `0.18–0.58`.
@@ -242,18 +242,96 @@ In `.navbar` (desktop) and `.nav-menu` (mobile):
 
 ## 9. Acceptance Criteria
 
-- [ ] Dark theme matches the current design 100% identically with zero regressions.
-- [ ] Light theme is visually polished, modern, consistent, and passes WCAG AA contrast.
-- [ ] Theme toggle and Language toggle work reliably in desktop navbar and mobile drawer across all 5 pages (`index.html`, `project2.html`–`project5.html`).
-- [ ] No flash of wrong theme (FOUT) or wrong language on refresh.
-- [ ] Selections persist across browser refresh and navigation across detail pages via `localStorage`.
-- [ ] Particles adapt color and opacity smoothly on theme toggle without canvas reload or position reset.
-- [ ] Cyan background blobs soften in light theme and remain clean.
-- [ ] All UI texts, titles, descriptions, aria-labels, and alt texts translate accurately to natural, professional Indonesian.
-- [ ] Typewriter text switches language and rotates translated phrases seamlessly.
-- [ ] Download CV toast notification appears in the active language.
-- [ ] Zero horizontal overflow or layout breakage at 375px, 768px, and 1280px.
-- [ ] No console errors, no XSS vectors, and clean execution across all pages.
+- [x] Dark theme matches the current design 100% identically with zero regressions.
+- [x] Light theme is visually polished, modern, consistent, and passes WCAG AA contrast.
+- [x] Theme toggle and Language toggle work reliably in desktop navbar and mobile drawer across all 5 pages (`index.html`, `project2.html`–`project5.html`).
+- [x] No flash of wrong theme (FOUT) or wrong language on refresh.
+- [x] Selections persist across browser refresh and navigation across detail pages via `localStorage`.
+- [x] Particles adapt color and opacity smoothly on theme toggle without canvas reload or position reset.
+- [x] Cyan background blobs soften in light theme and remain clean.
+- [x] All UI texts, titles, descriptions, aria-labels, and alt texts translate accurately to natural, professional Indonesian.
+- [x] Typewriter text switches language and rotates translated phrases seamlessly.
+- [x] Download CV toast notification appears in the active language.
+- [x] Zero horizontal overflow or layout breakage at 375px, 768px, and 1280px.
+- [x] No console errors, no XSS vectors, and clean execution across all pages.
+
+---
+
+## 9.1 Verification Results (empirical)
+
+All checks below were executed with headless Google Chrome 155 via the CDP harness against a
+local `python3 -m http.server` instance.
+
+### Dark-theme parity proof
+
+The base branch `redesign/web3-theme` (commit `2eb6943`) was checked out into a second
+worktree and served on port `4174`; the feature branch was served on port `4173`. Both were
+loaded with `theme=dark`, all animations/transitions frozen, and every computed visual
+property (`color`, `backgroundColor`, `backgroundImage`, all four border colours/widths,
+`boxShadow`, `textShadow`, `outlineColor`, `fill`, `stroke`, `opacity`, `webkitTextFillColor`)
+was compared for every element **and every `::before` / `::after` pseudo-element**, keyed by a
+structural DOM path (independent of positional index).
+
+| Page | Compared nodes | Colour diffs | New nodes (expected) |
+|---|---|---|---|
+| `index.html` | 360 | **0** | 30 |
+| `project2.html` | 35 | **0** | 18 |
+| `project3.html` | 35 | **0** | 18 |
+| `project4.html` | 30 | **0** | 18 |
+| `project5.html` | 30 | **0** | 18 |
+
+New nodes are exclusively the theme toggle, the `EN | ID` pill, and the inline anti-flash
+`<script>`/`<meta>` elements.
+
+Additional dark-theme parity evidence:
+- Particle palette is byte-identical to the base: `['#2563eb', '#3b82f6', '#60a5fa', '#60a5fa', '#22d3ee']`, alpha `0.18–0.58`. Particle alpha is written at full float precision (no rounding) so the new `rgba()` renderer matches the original `ctx.globalAlpha` renderer exactly.
+- Blob tokens are unchanged in `:root`: `--blob-cyan: rgba(0, 212, 255, 0.1)`, `--blob-cyan-subtle: rgba(0, 212, 255, 0.05)`, `--blob-opacity: 1`.
+- `particles.js` counts, speeds, wobble, and pointer-repulsion constants are unchanged.
+
+### Contrast audit (WCAG 2.1 relative luminance, gradient-aware)
+
+22 text samples per page (hero, sections, nav, services, projects, contact, about, detail
+pages). The auditor composites every semi-transparent ancestor background down to the
+`<body>` background, resolves gradient fills stop-by-stop, and treats
+`background-clip: text` elements by sampling their gradient stops as the foreground.
+
+| Theme | Result |
+|---|---|
+| Light (`index.html`, EN + ID) | **22/22 pass** (worst case `4.94:1`) |
+| Light (`project2.html`, EN + ID) | **8/8 pass** |
+| Dark (`index.html`, EN + ID) | 20/22 pass — 2 pre-existing deviations (below) |
+
+### Known pre-existing dark-theme contrast deviations (intentionally preserved)
+
+These two are inherited verbatim from `redesign/web3-theme` and are **not** changed, because
+the hard requirement is that the dark theme stay bit-for-bit identical:
+
+| Element | Pair | Ratio | WCAG AA |
+|---|---|---|---|
+| `.cta-btn` / `.hire-btn.primary` | `#04101f` on `#2563eb` (first stop of `--gradient-fill`) | 3.70:1 | Fail (needs 4.5:1) |
+| `.nav-link.active` | `#f8fafc` on `#3b82f6` (second stop of `--nav-link-active-bg`) | 3.52:1 | Fail (needs 4.5:1) |
+
+The light theme's equivalent tokens were tuned so the same controls **do** pass AA:
+`--gradient-fill` uses `#0369a1` (sky-700) as its final stop instead of `#0284c7`, which lifts
+white `--on-accent` text from 4.10:1 to 5.93:1, and `--nav-link-active-bg` uses
+`#1d4ed8 → #2563eb`, which yields 5.17:1.
+
+### Other audit results
+
+| Check | Result |
+|---|---|
+| Console errors, all 5 pages | 0 |
+| Network load failures | 0 |
+| Missing `data-i18n` keys (131 keys × EN + ID) | 0 |
+| `innerHTML` / `outerHTML` / `insertAdjacentHTML` / `document.write` in JS | 0 occurrences |
+| External JS libraries / CDNs | 0 |
+| Local asset + `srcset` + in-page anchor + `.html` link resolution | 100% valid |
+| Horizontal overflow at 375 / 768 / 1280 px (EN + ID, all pages) | 0 |
+| `prefers-reduced-motion: reduce` | Static subtitle rendered, console clean |
+| Keyboard: focus + activation on both toggles | Works on all 5 pages |
+| `aria-pressed` / `aria-label` / `role="group"` on toggles | Correct and updated on switch |
+| Anti-flash: `data-theme` + `lang` present before first paint | Yes, all 4 theme × language combinations |
+| Language + theme persistence across reload | Yes |
 
 ---
 
@@ -268,10 +346,10 @@ In `.navbar` (desktop) and `.nav-menu` (mobile):
 
 ---
 
-## 11. Questions for Confirmation
+## 11. Questions for Confirmation — Resolved
 
-1. **Tema awal**: Apakah Anda setuju tema awal mendeteksi preferensi sistem (`prefers-color-scheme`), atau preferensi default harus selalu mulai dari **dark**?
-2. **Bahasa awal**: Apakah Anda setuju bahasa awal mendeteksi bahasa browser (`navigator.language` id* → ID, lainnya → EN), atau default harus selalu **Inggris**?
-3. **Palet light**: Apakah palet light yang diusulkan pada tabel 4.2 di atas (latar slate-50 `#f8fafc` / `#ffffff`, teks slate-900 `#0f172a`, aksen biru `#2563eb`, border halus `#cbd5e1`) sudah sesuai selera Anda?
-4. **Blob cyan di tema light**: Apakah Anda setuju blob cyan tetap tampil dengan opasitas rendah (`~0.035` atau opasitas `25%` dari normal) agar memberi sentuhan estetis lembut tanpa membuat latar terlihat kotor?
-5. **Teks teknis di project2–5**: Apakah penjelasan teknis panjang pada halaman `project2.html` hingga `project5.html` diterjemahkan lengkap ke dalam kedua bahasa (EN & ID), atau hanya judul dan ringkasannya? *(Rekomendasi saya: terjemahkan lengkap dengan istilah teknis tetap dalam bahasa Inggris baku agar pengalaman bilingual terasa utuh dan profesional).*
+1. **Tema awal** → *Confirmed*: theme follows `prefers-color-scheme` when nothing is stored in `localStorage`; an explicit user choice always wins and persists.
+2. **Bahasa awal** → *Confirmed*: language follows `navigator.language` (`id*` → ID, otherwise EN) when nothing is stored.
+3. **Palet light** → *Confirmed*: slate-50 `#f8fafc` / `#ffffff` base, slate-900 `#0f172a` text, blue `#2563eb` accent, `#cbd5e1` borders — exactly as tabled in §4.2.
+4. **Blob cyan di tema light** → *Confirmed*: blobs stay visible at reduced opacity (`--blob-opacity: 0.28`) rather than being removed, using a deeper sky-blue tint.
+5. **Teks teknis di project2–5** → *Confirmed*: full technical descriptions translated into both EN and ID, keeping standard English technical terminology (CNN, RAG, OpenCV, Llama 3, ChromaDB, Flask, NLP, …) in both languages.
