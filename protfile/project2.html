@@ -5,7 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="color-scheme" content="dark light">
     <meta name="theme-color" content="#0f0f0f">
-    <title>My Projects – Portofolio Ilham</title>
+    <meta name="description" content="Real-Time Face Detection – a Computer Vision project built with Python and OpenCV for detecting and tracking faces in video feeds.">
+    <title>Real-Time Face Detection – Portofolio Ilham</title>
     <script>
         (function() {
             try {
@@ -23,6 +24,19 @@
             }
         })();
     </script>
+    <script>
+        (function() {
+            try {
+                var validLangs = {'en': true, 'id': true};
+                var savedLang = localStorage.getItem('lang');
+                var lang = validLangs[savedLang] ? savedLang : null;
+                if (!lang) {
+                    lang = (navigator.language || '').toLowerCase().indexOf('id') === 0 ? 'id' : 'en';
+                }
+                document.documentElement.setAttribute('lang', lang);
+            } catch (e) {}
+        })();
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'">
@@ -35,18 +49,23 @@
     <canvas id="particle-field" aria-hidden="true"></canvas>
 
     <header>
-        <nav class="project-navbar" aria-label="Project navigation">
-            <a href="index.html" class="nav-brand" aria-label="Ilham, back to home">ilham<span class="brand-dot">.</span></a>
-            <a href="index.html" class="project-back" aria-label="Back to home">
+        <nav class="project-navbar" aria-label="Project navigation" data-i18n-attr="aria-label:detail.projectNavAria">
+            <a href="index.html" class="nav-brand" aria-label="Ilham, back to home" data-i18n-attr="aria-label:nav.brandAria">ilham<span class="brand-dot">.</span></a>
+            <a href="index.html" class="project-back" aria-label="Back to home" data-i18n-attr="aria-label:detail.backHomeAria">
                 <i class="fas fa-arrow-left" aria-hidden="true"></i>
-                <span>Back to Home</span>
+                <span data-i18n="detail.backHome">Back to Home</span>
             </a>
             <div class="project-actions">
+                <div class="lang-toggle" role="group" aria-label="Language selector" data-i18n-attr="aria-label:nav.langSelectorAria">
+                    <button class="lang-btn active" type="button" data-lang="en" aria-pressed="true" lang="en">EN</button>
+                    <span class="lang-divider" aria-hidden="true">|</span>
+                    <button class="lang-btn" type="button" data-lang="id" aria-pressed="false" lang="id">ID</button>
+                </div>
                 <button class="theme-toggle" type="button" aria-label="Switch to light theme" aria-pressed="false" data-theme-toggle>
                     <i class="fas fa-sun theme-icon-sun" aria-hidden="true"></i>
                     <i class="fas fa-moon theme-icon-moon" aria-hidden="true"></i>
                 </button>
-                <a href="index.html#contact" class="cta-btn project-cta">Let's Talk</a>
+                <a href="index.html#contact" class="cta-btn project-cta" data-i18n="detail.cta">Let's Talk</a>
             </div>
         </nav>
     </header>
@@ -54,34 +73,34 @@
     <main class="project-main">
         <div class="container">
             <article class="project-detail">
-                <span class="section-label">// project 02</span>
-                <h1 class="project-detail-title">Real-Time Face Detection</h1>
-                <p class="project-detail-desc">
+                <span class="section-label" data-i18n="detail.project2Tag">// project 02</span>
+                <h1 class="project-detail-title" data-i18n="detail.project2Title">Real-Time Face Detection</h1>
+                <p class="project-detail-desc" data-i18n="detail.project2Desc">
                 Sistem deteksi wajah berbasis Computer Vision yang mampu mengenali dan melacak wajah manusia secara real-time dari video feed. Proyek ini dibangun menggunakan Python dan OpenCV, dengan algoritma yang dioptimalkan untuk mendeteksi berbagai ekspresi dan sudut wajah dalam berbagai kondisi pencahayaan.
                 </p>
 
                 <div class="project-detail-grid">
                     <picture>
                         <source type="image/webp" srcset="images/optimized/deteksiwajah-800.webp 800w, images/optimized/deteksiwajah-1200.webp 1200w" sizes="(max-width: 640px) calc(100vw - 2rem), (max-width: 1200px) 46vw, 570px">
-                        <img src="images/deteksiwajah.jpg" alt="Screenshot 1" width="1594" height="921" loading="lazy" decoding="async">
+                        <img src="images/deteksiwajah.jpg" alt="Real-Time Face Detection screenshot 1" width="1594" height="921" loading="lazy" decoding="async" data-i18n-attr="alt:detail.project2Alt1">
                     </picture>
                     <picture>
                         <source type="image/webp" srcset="images/optimized/dete2-800.webp 800w, images/optimized/dete2-1200.webp 1200w" sizes="(max-width: 640px) calc(100vw - 2rem), (max-width: 1200px) 46vw, 570px">
-                        <img src="images/dete2.jpg" alt="Screenshot 2" width="1604" height="935" loading="lazy" decoding="async">
+                        <img src="images/dete2.jpg" alt="Real-Time Face Detection screenshot 2" width="1604" height="935" loading="lazy" decoding="async" data-i18n-attr="alt:detail.project2Alt2">
                     </picture>
                 </div>
 
                 <div class="project-video-panel">
-                    <video controls preload="none" playsinline poster="images/posters/project2-poster.webp" aria-label="Real-Time Face Detection demo video">
+                    <video controls preload="none" playsinline poster="images/posters/project2-poster.webp" aria-label="Real-Time Face Detection demo video" data-i18n-attr="aria-label:detail.project2VideoAria">
                         <source src="images/dete.mp4" type="video/mp4">
-                        Your browser does not support video.
+                        <span data-i18n="detail.videoFallback">Your browser does not support video.</span>
                     </video>
                 </div>
 
                 <div class="project-detail-links">
                     <a href="https://github.com/ilham168/deteksi-wajah.git" class="project-detail-link" target="_blank" rel="noopener noreferrer">
                         <i class="fab fa-github" aria-hidden="true"></i>
-                        <span>View Source (GitHub)</span>
+                        <span data-i18n="detail.viewSource">View Source (GitHub)</span>
                     </a>
                 </div>
             </article>
@@ -89,6 +108,7 @@
     </main>
 
     <script src="particles.js"></script>
+    <script src="i18n.js"></script>
     <script src="script.js"></script>
 </body>
 </html>

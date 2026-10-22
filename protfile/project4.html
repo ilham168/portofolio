@@ -5,7 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="color-scheme" content="dark light">
     <meta name="theme-color" content="#0f0f0f">
-    <title>My Projects – Portofolio Ilham</title>
+    <meta name="description" content="AI Legal/Medical Assistant (RAG) – an intelligent chatbot using Retrieval-Augmented Generation with Llama 3 and ChromaDB to answer questions from PDF documents.">
+    <title>AI Legal/Medical Assistant (RAG) – Portofolio Ilham</title>
     <script>
         (function() {
             try {
@@ -23,6 +24,19 @@
             }
         })();
     </script>
+    <script>
+        (function() {
+            try {
+                var validLangs = {'en': true, 'id': true};
+                var savedLang = localStorage.getItem('lang');
+                var lang = validLangs[savedLang] ? savedLang : null;
+                if (!lang) {
+                    lang = (navigator.language || '').toLowerCase().indexOf('id') === 0 ? 'id' : 'en';
+                }
+                document.documentElement.setAttribute('lang', lang);
+            } catch (e) {}
+        })();
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'">
@@ -35,18 +49,23 @@
     <canvas id="particle-field" aria-hidden="true"></canvas>
 
     <header>
-        <nav class="project-navbar" aria-label="Project navigation">
-            <a href="index.html" class="nav-brand" aria-label="Ilham, back to home">ilham<span class="brand-dot">.</span></a>
-            <a href="index.html" class="project-back" aria-label="Back to home">
+        <nav class="project-navbar" aria-label="Project navigation" data-i18n-attr="aria-label:detail.projectNavAria">
+            <a href="index.html" class="nav-brand" aria-label="Ilham, back to home" data-i18n-attr="aria-label:nav.brandAria">ilham<span class="brand-dot">.</span></a>
+            <a href="index.html" class="project-back" aria-label="Back to home" data-i18n-attr="aria-label:detail.backHomeAria">
                 <i class="fas fa-arrow-left" aria-hidden="true"></i>
-                <span>Back to Home</span>
+                <span data-i18n="detail.backHome">Back to Home</span>
             </a>
             <div class="project-actions">
+                <div class="lang-toggle" role="group" aria-label="Language selector" data-i18n-attr="aria-label:nav.langSelectorAria">
+                    <button class="lang-btn active" type="button" data-lang="en" aria-pressed="true" lang="en">EN</button>
+                    <span class="lang-divider" aria-hidden="true">|</span>
+                    <button class="lang-btn" type="button" data-lang="id" aria-pressed="false" lang="id">ID</button>
+                </div>
                 <button class="theme-toggle" type="button" aria-label="Switch to light theme" aria-pressed="false" data-theme-toggle>
                     <i class="fas fa-sun theme-icon-sun" aria-hidden="true"></i>
                     <i class="fas fa-moon theme-icon-moon" aria-hidden="true"></i>
                 </button>
-                <a href="index.html#contact" class="cta-btn project-cta">Let's Talk</a>
+                <a href="index.html#contact" class="cta-btn project-cta" data-i18n="detail.cta">Let's Talk</a>
             </div>
         </nav>
     </header>
@@ -54,27 +73,27 @@
     <main class="project-main">
         <div class="container">
             <article class="project-detail">
-                <span class="section-label">// project 04</span>
-                <h1 class="project-detail-title">AI Legal/Medical Assistant (RAG)</h1>
-                <p class="project-detail-desc">
+                <span class="section-label" data-i18n="detail.project4Tag">// project 04</span>
+                <h1 class="project-detail-title" data-i18n="detail.project4Title">AI Legal/Medical Assistant (RAG)</h1>
+                <p class="project-detail-desc" data-i18n="detail.project4Desc">
                 An intelligent chatbot that can answer specific questions based on PDF documents (such as laws or medical journals). Uses RAG (Retrieval-Augmented Generation) techniques with Llama 3 and ChromaDB to provide accurate answers with page citations, without hallucinations.
                 </p>
 
                 <div class="project-detail-grid">
                     <picture>
                         <source type="image/webp" srcset="images/optimized/chat1-800.webp 800w, images/optimized/chat1-1200.webp 1200w" sizes="(max-width: 640px) calc(100vw - 2rem), (max-width: 1200px) 46vw, 570px">
-                        <img src="images/chat1.png" alt="Screenshot 1" width="1915" height="950" loading="lazy" decoding="async">
+                        <img src="images/chat1.png" alt="AI Legal/Medical Assistant screenshot 1" width="1915" height="950" loading="lazy" decoding="async" data-i18n-attr="alt:detail.project4Alt1">
                     </picture>
                     <picture>
                         <source type="image/webp" srcset="images/optimized/chat2-800.webp 800w, images/optimized/chat2-1200.webp 1200w" sizes="(max-width: 640px) calc(100vw - 2rem), (max-width: 1200px) 46vw, 570px">
-                        <img src="images/chat2.png" alt="Screenshot 2" width="1919" height="943" loading="lazy" decoding="async">
+                        <img src="images/chat2.png" alt="AI Legal/Medical Assistant screenshot 2" width="1919" height="943" loading="lazy" decoding="async" data-i18n-attr="alt:detail.project4Alt2">
                     </picture>
                 </div>
 
                 <div class="project-video-panel">
-                    <video controls preload="none" playsinline poster="images/posters/project4-poster.webp" aria-label="AI Legal/Medical Assistant (RAG) demo video">
+                    <video controls preload="none" playsinline poster="images/posters/project4-poster.webp" aria-label="AI Legal/Medical Assistant (RAG) demo video" data-i18n-attr="aria-label:detail.project4VideoAria">
                         <source src="images/testchat.mp4" type="video/mp4">
-                        Your browser does not support video.
+                        <span data-i18n="detail.videoFallback">Your browser does not support video.</span>
                     </video>
                 </div>
 
@@ -83,6 +102,7 @@
     </main>
 
     <script src="particles.js"></script>
+    <script src="i18n.js"></script>
     <script src="script.js"></script>
 </body>
 </html>
