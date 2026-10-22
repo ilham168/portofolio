@@ -78,9 +78,12 @@
     function updateThemeUI(theme) {
         const isLight = theme === 'light';
         const toggles = document.querySelectorAll('[data-theme-toggle]');
+        const lang = (window.i18n && typeof window.i18n.getLanguage === 'function')
+            ? window.i18n.getLanguage()
+            : (document.documentElement.getAttribute('lang') || 'en');
+
         toggles.forEach((toggle) => {
             toggle.setAttribute('aria-pressed', String(isLight));
-            const lang = document.documentElement.getAttribute('lang') || 'en';
             if (lang.startsWith('id')) {
                 toggle.setAttribute('aria-label', isLight ? 'Ganti ke tema gelap' : 'Ganti ke tema terang');
             } else {
@@ -92,6 +95,29 @@
     function toggleTheme() {
         const current = getCurrentTheme();
         setTheme(current === 'light' ? 'dark' : 'light', true);
+    }
+
+    function getActiveProfessions() {
+        if (window.i18n && typeof window.i18n.getProfessions === 'function') {
+            return window.i18n.getProfessions();
+        }
+        return professions;
+    }
+
+    function getTypewriterPrefix() {
+        if (window.i18n && typeof window.i18n.t === 'function') {
+            const prefix = window.i18n.t('hero.typewriterPrefix');
+            if (prefix && prefix !== 'hero.typewriterPrefix') return prefix;
+        }
+        return "I'm a ";
+    }
+
+    function getCvNotificationMessage() {
+        if (window.i18n && typeof window.i18n.t === 'function') {
+            const msg = window.i18n.t('hero.cvToast');
+            if (msg && msg !== 'hero.cvToast') return msg;
+        }
+        return 'CV downloaded successfully!';
     }
 
     function init() {
@@ -176,7 +202,8 @@
         function typeWriter() {
             if (!subtitle || reduceMotion.matches || document.hidden) return;
 
-            const current = professions[professionIndex];
+            const activeProfessions = getActiveProfessions();
+            const current = activeProfessions[professionIndex % activeProfessions.length] || '';
 
             if (deleting) {
                 charIndex = Math.max(0, charIndex - 1);
@@ -184,7 +211,7 @@
                 charIndex = Math.min(current.length, charIndex + 1);
             }
 
-            renderSubtitle(`I'm a ${current.slice(0, charIndex)}`);
+            renderSubtitle(`${getTypewriterPrefix()}${current.slice(0, charIndex)}`);
 
             if (!deleting && charIndex === current.length) {
                 deleting = true;
@@ -194,7 +221,7 @@
 
             if (deleting && charIndex === 0) {
                 deleting = false;
-                professionIndex = (professionIndex + 1) % professions.length;
+                professionIndex = (professionIndex + 1) % activeProfessions.length;
                 typeTimer = window.setTimeout(typeWriter, 420);
                 return;
             }
@@ -207,9 +234,10 @@
 
             if (!subtitle) return;
 
+            const activeProfessions = getActiveProfessions();
             if (reduceMotion.matches) {
                 subtitle.classList.add('is-static');
-                renderSubtitle(`I'm a ${professions[0]}`);
+                renderSubtitle(`${getTypewriterPrefix()}${activeProfessions[0] || ''}`);
                 return;
             }
 
@@ -368,8 +396,8 @@
 
         hireButtons.forEach((button) => {
             button.addEventListener('click', () => {
-                if (button.textContent.toLowerCase().includes('download')) {
-                    showNotification('CV download will be available soon!');
+                if (button.querySelector('.fa-download') || button.hasAttribute('data-download-cv')) {
+                    showNotification(getCvNotificationMessage());
                     return;
                 }
 
@@ -383,7 +411,7 @@
         });
 
         aboutButton?.addEventListener('click', () => {
-            showNotification('CV download will be available soon!');
+            showNotification(getCvNotificationMessage());
         });
 
         setupTilt();
@@ -478,6 +506,15 @@
         });
 
         updateThemeUI(getCurrentTheme());
+
+        window.addEventListener('languagechange', () => {
+            updateThemeUI(getCurrentTheme());
+            stopTyping();
+            professionIndex = 0;
+            charIndex = 0;
+            deleting = false;
+            startTyping();
+        });
 
         const lightQuery = window.matchMedia('(prefers-color-scheme: light)');
         onMediaChange(lightQuery, (e) => {
