@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="color-scheme" content="dark light">
     <meta name="theme-color" content="#0a0a0a">
+    <meta name="description" content="Portfolio of Ilham – a student at Universitas Teknologi Digital Indonesia exploring Artificial Intelligence, Machine Learning, and software development.">
     <title>Portofolio Ilham</title>
     <script>
         (function() {
@@ -23,6 +24,19 @@
             }
         })();
     </script>
+    <script>
+        (function() {
+            try {
+                var validLangs = {'en': true, 'id': true};
+                var savedLang = localStorage.getItem('lang');
+                var lang = validLangs[savedLang] ? savedLang : null;
+                if (!lang) {
+                    lang = (navigator.language || '').toLowerCase().indexOf('id') === 0 ? 'id' : 'en';
+                }
+                document.documentElement.setAttribute('lang', lang);
+            } catch (e) {}
+        })();
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'">
@@ -36,23 +50,28 @@
 
     <header>
         <nav class="navbar" aria-label="Primary navigation">
-            <a href="#home" class="nav-brand" aria-label="Ilham, back to home">ilham<span class="brand-dot">.</span></a>
+            <a href="#home" class="nav-brand" aria-label="Ilham, back to home" data-i18n-attr="aria-label:nav.brandAria">ilham<span class="brand-dot">.</span></a>
             <ul class="nav-menu" id="primary-navigation">
-                <li><a href="#home" class="nav-link active" aria-current="location">Home</a></li>
-                <li><a href="#about" class="nav-link">About</a></li>
-                <li><a href="#service" class="nav-link">Services</a></li>
-                <li><a href="#project" class="nav-link">Projects</a></li>
-                <li><a href="#contact" class="nav-link">Contact</a></li>
+                <li><a href="#home" class="nav-link active" aria-current="location" data-i18n="nav.home">Home</a></li>
+                <li><a href="#about" class="nav-link" data-i18n="nav.about">About</a></li>
+                <li><a href="#service" class="nav-link" data-i18n="nav.services">Services</a></li>
+                <li><a href="#project" class="nav-link" data-i18n="nav.projects">Projects</a></li>
+                <li><a href="#contact" class="nav-link" data-i18n="nav.contact">Contact</a></li>
             </ul>
             <div class="nav-actions">
+                <div class="lang-toggle" role="group" aria-label="Language selector" data-i18n-attr="aria-label:nav.langSelectorAria">
+                    <button class="lang-btn active" type="button" data-lang="en" aria-pressed="true" lang="en">EN</button>
+                    <span class="lang-divider" aria-hidden="true">|</span>
+                    <button class="lang-btn" type="button" data-lang="id" aria-pressed="false" lang="id">ID</button>
+                </div>
                 <button class="theme-toggle" type="button" aria-label="Switch to light theme" aria-pressed="false" data-theme-toggle>
                     <i class="fas fa-sun theme-icon-sun" aria-hidden="true"></i>
                     <i class="fas fa-moon theme-icon-moon" aria-hidden="true"></i>
                 </button>
                 <div class="nav-cta">
-                    <a href="#contact" class="cta-btn">Let's Talk</a>
+                    <a href="#contact" class="cta-btn" data-i18n="nav.cta">Let's Talk</a>
                 </div>
-                <button class="hamburger" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="primary-navigation">
+                <button class="hamburger" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="primary-navigation" data-i18n-attr="aria-label:nav.menuOpenAria">
                     <span></span>
                     <span></span>
                     <span></span>
@@ -67,40 +86,40 @@
                 <div class="home-content">
                     <div class="home-text">
                         <div class="hero-meta">
-                            <span class="section-label">// 01 — home</span>
+                            <span class="section-label" data-i18n="hero.tag">// 01 — home</span>
                             <span class="status-badge">
                                 <span class="status-dot" aria-hidden="true"></span>
-                                Open to work
+                                <span data-i18n="hero.status">Open to work</span>
                             </span>
                         </div>
-                        <div class="greeting">👋 Hello there!</div>
-                        <h1 class="hero-title">I'm <span class="accent">Ilham</span></h1>
+                        <div class="greeting" data-i18n="hero.greeting">👋 Hello there!</div>
+                        <h1 class="hero-title"><span data-i18n="hero.titlePrefix">I'm </span><span class="accent">Ilham</span></h1>
                         <h2 class="hero-subtitle" id="rotating-profession"></h2>
-                        <p class="hero-desc">I'm Ilham, a passionate learner who is currently exploring the world of Artificial Intelligence.
+                        <p class="hero-desc" data-i18n="hero.description">I'm Ilham, a passionate learner who is currently exploring the world of Artificial Intelligence.
 I enjoy understanding how systems work from the basic concepts to how AI can help solve real-world problems.
 Right now, I'm focusing on deepening my knowledge of AI, programming, and modern software development.
 My goal is to keep learning, experimenting, and building useful projects while improving little by little every day.</p>
                         
                         <div class="hero-actions">
                             <button class="hire-btn primary">
-                                <span>Hire Me</span>
-                                <i class="fas fa-arrow-right"></i>
+                                <span data-i18n="hero.hireBtn">Hire Me</span>
+                                <i class="fas fa-arrow-right" aria-hidden="true"></i>
                             </button>
-                            <button class="hire-btn secondary">
-                                <i class="fas fa-download"></i>
-                                <span>Download CV</span>
+                            <button class="hire-btn secondary" data-download-cv>
+                                <i class="fas fa-download" aria-hidden="true"></i>
+                                <span data-i18n="hero.cvBtn">Download CV</span>
                             </button>
                         </div>
 
                         <div class="social-links">
-                            <a href="https://www.linkedin.com/in/m-ilhamr" aria-label="LinkedIn" class="social-icon linkedin">
-                                <i class="fab fa-linkedin-in"></i>
+                            <a href="https://www.linkedin.com/in/m-ilhamr" aria-label="LinkedIn profile" class="social-icon linkedin" data-i18n-attr="aria-label:hero.socialLinkedinAria">
+                                <i class="fab fa-linkedin-in" aria-hidden="true"></i>
                             </a>
-                            <a href="https://github.com/ilham168" aria-label="GitHub" class="social-icon github">
-                                <i class="fab fa-github"></i>
+                            <a href="https://github.com/ilham168" aria-label="GitHub profile" class="social-icon github" data-i18n-attr="aria-label:hero.socialGithubAria">
+                                <i class="fab fa-github" aria-hidden="true"></i>
                             </a>
-                            <a href="https://www.instagram.com/ilhmrsy?igsh=a2ZrdG12dTE2ZTRh&utm_source=qr" aria-label="Instagram" class="social-icon instagram">
-                                <i class="fab fa-instagram"></i>
+                            <a href="https://www.instagram.com/ilhmrsy?igsh=a2ZrdG12dTE2ZTRh&utm_source=qr" aria-label="Instagram profile" class="social-icon instagram" data-i18n-attr="aria-label:hero.socialInstagramAria">
+                                <i class="fab fa-instagram" aria-hidden="true"></i>
                             </a>
                         </div>
                     </div>
@@ -109,19 +128,19 @@ My goal is to keep learning, experimenting, and building useful projects while i
                         <div class="image-container">
                             <picture>
                                 <source type="image/webp" srcset="images/optimized/img-800.webp 800w, images/optimized/img-1200.webp 1200w" sizes="(max-width: 480px) 250px, (max-width: 768px) 300px, 420px">
-                                <img src="images/img.jpg" alt="Profile photo of Ilham" class="profile-image" width="3024" height="4032" fetchpriority="high" decoding="async">
+                                <img src="images/img.jpg" alt="Profile photo of Ilham" class="profile-image" width="3024" height="4032" fetchpriority="high" decoding="async" data-i18n-attr="alt:hero.photoAlt">
                             </picture>
                             <div class="floating-card card-1">
-                                <i class="fas fa-seedling"></i>
-                                <span>Growth Mindset</span>
+                                <i class="fas fa-seedling" aria-hidden="true"></i>
+                                <span data-i18n="hero.badgeMindset">Growth Mindset</span>
                             </div>
                             <div class="floating-card card-2">
-                                <i class="fas fa-brain"></i>
-                                <span>AI Enthusiast</span>
+                                <i class="fas fa-brain" aria-hidden="true"></i>
+                                <span data-i18n="hero.badgeAi">AI Enthusiast</span>
                             </div>
                             <div class="floating-card card-3">
-                                <i class="fas fa-book-reader"></i>
-                                <span>Fast Learner</span>
+                                <i class="fas fa-book-reader" aria-hidden="true"></i>
+                                <span data-i18n="hero.badgeLearner">Fast Learner</span>
                             </div>
                         </div>
                     </div>
@@ -136,36 +155,36 @@ My goal is to keep learning, experimenting, and building useful projects while i
                         <div class="image-wrapper">
                             <picture>
                                 <source type="image/webp" srcset="images/optimized/img1-800.webp 800w, images/optimized/img1-1200.webp 1200w" sizes="(max-width: 480px) 250px, (max-width: 768px) 300px, 460px">
-                                <img src="images/img1.jpg" alt="About Ilham" class="about-img" width="3024" height="4032" loading="lazy" decoding="async">
+                                <img src="images/img1.jpg" alt="About Ilham" class="about-img" width="3024" height="4032" loading="lazy" decoding="async" data-i18n-attr="alt:about.imgAlt">
                             </picture>
                         </div>
                     </div>
 
                     <div class="about-text">
                         <div class="section-heading" data-reveal>
-                            <span class="section-label">// 02 — about</span>
-                            <h2 class="section-title">About Me</h2>
+                            <span class="section-label" data-i18n="about.tag">// 02 — about</span>
+                            <h2 class="section-title" data-i18n="about.title">About Me</h2>
                         </div>
                         <div class="about-description" data-reveal>
-                            <p>I'm Ilham, a software development enthusiast based in Indonesia who is currently learning and exploring the world of Artificial Intelligence. My journey in tech has been shaped by curiosity especially about how systems work, from the fundamentals to real-world applications.</p>
+                            <p data-i18n="about.p1">I'm Ilham, a software development enthusiast based in Indonesia who is currently learning and exploring the world of Artificial Intelligence. My journey in tech has been shaped by curiosity especially about how systems work, from the fundamentals to real-world applications.</p>
 
-                            <p>I'm actively developing my skills in programming, AI, and modern software development. I enjoy building projects that help me understand concepts more deeply while improving step by step through hands-on practice.</p>
+                            <p data-i18n="about.p2">I'm actively developing my skills in programming, AI, and modern software development. I enjoy building projects that help me understand concepts more deeply while improving step by step through hands-on practice.</p>
 
-                            <p>Outside of coding and learning AI, I usually spend my time exploring new ideas, experimenting with small projects, or discovering technologies that can expand my knowledge and creativity.</p>
+                            <p data-i18n="about.p3">Outside of coding and learning AI, I usually spend my time exploring new ideas, experimenting with small projects, or discovering technologies that can expand my knowledge and creativity.</p>
                         </div>
 
                         <div class="about-highlights" data-reveal>
                             <div class="highlight">
                                 <i class="fas fa-graduation-cap" aria-hidden="true"></i>
                                 <div>
-                                    <h4>Education</h4>
+                                    <h4 data-i18n="about.educationTitle">Education</h4>
                                     <p>Universitas Teknologi Digital Indonesia</p>
                                 </div>
                             </div>
                             <div class="highlight">
                                 <i class="fas fa-map-marker-alt" aria-hidden="true"></i>
                                 <div>
-                                    <h4>Location</h4>
+                                    <h4 data-i18n="about.locationTitle">Location</h4>
                                     <p>Banguntapan, Bantul, Yogyakarta</p>
                                 </div>
                             </div>
@@ -173,7 +192,7 @@ My goal is to keep learning, experimenting, and building useful projects while i
 
                         <div class="about-actions" data-reveal>
                             <button class="about-btn" type="button">
-                                <span>Download CV</span>
+                                <span data-i18n="about.cvBtn">Download CV</span>
                                 <i class="fas fa-download" aria-hidden="true"></i>
                             </button>
                         </div>
@@ -185,8 +204,8 @@ My goal is to keep learning, experimenting, and building useful projects while i
         <section id="service" class="section services">
             <div class="container">
                 <div class="section-heading section-heading-center" data-reveal>
-                    <span class="section-label">// 03 — services</span>
-                    <h2 class="section-title">What I Do</h2>
+                    <span class="section-label" data-i18n="services.tag">// 03 — services</span>
+                    <h2 class="section-title" data-i18n="services.title">What I Do</h2>
                 </div>
                 <div class="services-content">
                     <div class="services-grid" data-reveal-group>
@@ -196,12 +215,12 @@ My goal is to keep learning, experimenting, and building useful projects while i
                             <div class="service-icon">
                                 <i class="fas fa-brain" aria-hidden="true"></i>
                             </div>
-                            <h3>AI & Machine Learning Learning Path</h3>
-                            <p>I am currently learning and practicing fundamental AI and Machine Learning concepts, including supervised learning, deep learning basics, and model training.</p>
+                            <h3 data-i18n="services.s1Title">AI & Machine Learning Learning Path</h3>
+                            <p data-i18n="services.s1Desc">I am currently learning and practicing fundamental AI and Machine Learning concepts, including supervised learning, deep learning basics, and model training.</p>
                             <div class="service-features">
-                                <span>Python for AI</span>
-                                <span>Model Training</span>
-                                <span>Hands-on Projects</span>
+                                <span data-i18n="services.s1F1">Python for AI</span>
+                                <span data-i18n="services.s1F2">Model Training</span>
+                                <span data-i18n="services.s1F3">Hands-on Projects</span>
                             </div>
                         </div>
 
@@ -210,12 +229,12 @@ My goal is to keep learning, experimenting, and building useful projects while i
                             <div class="service-icon">
                                 <i class="fas fa-code" aria-hidden="true"></i>
                             </div>
-                            <h3>Software Development</h3>
-                            <p>I build small to medium projects to improve my understanding of algorithms, data structures, and real-world development workflows using languages I am studying.</p>
+                            <h3 data-i18n="services.s2Title">Software Development</h3>
+                            <p data-i18n="services.s2Desc">I build small to medium projects to improve my understanding of algorithms, data structures, and real-world development workflows using languages I am studying.</p>
                             <div class="service-features">
-                                <span>Java & C</span>
-                                <span>Problem Solving</span>
-                                <span>Clean Code Practice</span>
+                                <span>Java &amp; C</span>
+                                <span data-i18n="services.s2F2">Problem Solving</span>
+                                <span data-i18n="services.s2F3">Clean Code Practice</span>
                             </div>
                         </div>
 
@@ -224,12 +243,12 @@ My goal is to keep learning, experimenting, and building useful projects while i
                             <div class="service-icon">
                                 <i class="fas fa-globe" aria-hidden="true"></i>
                             </div>
-                            <h3>Web Development (Learning)</h3>
-                            <p>I develop simple websites and web-based applications to strengthen my understanding of frontend and backend fundamentals.</p>
+                            <h3 data-i18n="services.s3Title">Web Development (Learning)</h3>
+                            <p data-i18n="services.s3Desc">I develop simple websites and web-based applications to strengthen my understanding of frontend and backend fundamentals.</p>
                             <div class="service-features">
                                 <span>HTML, CSS, JS</span>
-                                <span>Responsive Layouts</span>
-                                <span>Modern UI Practice</span>
+                                <span data-i18n="services.s3F2">Responsive Layouts</span>
+                                <span data-i18n="services.s3F3">Modern UI Practice</span>
                             </div>
                         </div>
 
@@ -238,12 +257,12 @@ My goal is to keep learning, experimenting, and building useful projects while i
                             <div class="service-icon">
                                 <i class="fas fa-robot" aria-hidden="true"></i>
                             </div>
-                            <h3>AI Mini Projects</h3>
-                            <p>I enjoy experimenting with small AI-based projects such as text classification, basic computer vision, and simple neural network implementations.</p>
+                            <h3 data-i18n="services.s4Title">AI Mini Projects</h3>
+                            <p data-i18n="services.s4Desc">I enjoy experimenting with small AI-based projects such as text classification, basic computer vision, and simple neural network implementations.</p>
                             <div class="service-features">
-                                <span>ML Models</span>
+                                <span data-i18n="services.s4F1">ML Models</span>
                                 <span>Computer Vision</span>
-                                <span>Experimentation</span>
+                                <span data-i18n="services.s4F3">Experimentation</span>
                             </div>
                         </div>
 
@@ -252,12 +271,12 @@ My goal is to keep learning, experimenting, and building useful projects while i
                             <div class="service-icon">
                                 <i class="fas fa-lightbulb" aria-hidden="true"></i>
                             </div>
-                            <h3>Continuous Learning</h3>
-                            <p>I regularly explore new technologies, tools, and frameworks to expand my skills and stay updated with the fast-moving tech world.</p>
+                            <h3 data-i18n="services.s5Title">Continuous Learning</h3>
+                            <p data-i18n="services.s5Desc">I regularly explore new technologies, tools, and frameworks to expand my skills and stay updated with the fast-moving tech world.</p>
                             <div class="service-features">
-                                <span>Self-Learning</span>
-                                <span>Documentation</span>
-                                <span>Growth Mindset</span>
+                                <span data-i18n="services.s5F1">Self-Learning</span>
+                                <span data-i18n="services.s5F2">Documentation</span>
+                                <span data-i18n="services.s5F3">Growth Mindset</span>
                             </div>
                         </div>
 
@@ -271,8 +290,8 @@ My goal is to keep learning, experimenting, and building useful projects while i
         <section id="project" class="section projects">
             <div class="container">
                 <div class="section-heading section-heading-center" data-reveal>
-                    <span class="section-label">// 04 — projects</span>
-                    <h2 class="section-title">Featured Projects</h2>
+                    <span class="section-label" data-i18n="projects.tag">// 04 — projects</span>
+                    <h2 class="section-title" data-i18n="projects.title">Featured Projects</h2>
                 </div>
                 <div class="projects-content">
                     <div class="projects-grid" data-reveal-group>
@@ -281,22 +300,22 @@ My goal is to keep learning, experimenting, and building useful projects while i
                                 <span class="project-id" aria-hidden="true">0x01</span>
                                 <picture>
                                     <source type="image/webp" srcset="images/optimized/cleveroad1-800.webp 800w, images/optimized/cleveroad1-1200.webp 1200w" sizes="(max-width: 768px) calc(100vw - 2rem), (max-width: 1024px) calc(50vw - 2.75rem), 400px">
-                                    <img src="images/Cleveroad1.jpg" alt="Project 1" width="1917" height="971" loading="lazy" decoding="async">
+                                    <img src="images/Cleveroad1.jpg" alt="Food Recipe Website preview" width="1917" height="971" loading="lazy" decoding="async" data-i18n-attr="alt:projects.p1Alt">
                                 </picture>
                                 <div class="project-overlay">
                                     <div class="project-links">
-                                        <a href="https://food-iota-two.vercel.app/" class="project-link" aria-label="Open Food Recipe Website live demo">
+                                        <a href="https://food-iota-two.vercel.app/" class="project-link" aria-label="Open Food Recipe Website live demo" data-i18n-attr="aria-label:projects.p1LiveAria">
                                             <i class="fas fa-external-link-alt" aria-hidden="true"></i>
                                         </a>
-                                        <a href="https://github.com/ilham168/food.git" class="project-link" aria-label="Open Food Recipe Website source code on GitHub">
+                                        <a href="https://github.com/ilham168/food.git" class="project-link" aria-label="Open Food Recipe Website source code on GitHub" data-i18n-attr="aria-label:projects.p1CodeAria">
                                             <i class="fab fa-github" aria-hidden="true"></i>
                                         </a>
                                     </div>
                                 </div>
                             </div>
                             <div class="project-info">
-                                <h3>Food Recipe Website</h3>
-                                <p> A modern and responsive food recipe website built to help users explore various dishes. Features include navigable categories, detailed recipe pages, and a clean UI for easy browsing.</p>
+                                <h3 data-i18n="projects.p1Title">Food Recipe Website</h3>
+                                <p data-i18n="projects.p1Desc"> A modern and responsive food recipe website built to help users explore various dishes. Features include navigable categories, detailed recipe pages, and a clean UI for easy browsing.</p>
                                 <div class="project-tech">
                                     <span>HTML</span>
                                     <span>CSS</span>
@@ -309,22 +328,22 @@ My goal is to keep learning, experimenting, and building useful projects while i
                                 <span class="project-id" aria-hidden="true">0x02</span>
                                 <picture>
                                     <source type="image/webp" srcset="images/optimized/deteksiwajah-800.webp 800w, images/optimized/deteksiwajah-1200.webp 1200w" sizes="(max-width: 768px) calc(100vw - 2rem), (max-width: 1024px) calc(50vw - 2.75rem), 400px">
-                                    <img src="images/deteksiwajah.jpg" alt="Project 2" width="1594" height="921" loading="lazy" decoding="async">
+                                    <img src="images/deteksiwajah.jpg" alt="Deteksi Wajah preview" width="1594" height="921" loading="lazy" decoding="async" data-i18n-attr="alt:projects.p2Alt">
                                 </picture>
                                 <div class="project-overlay">
                                     <div class="project-links">
-                                        <a href="project2.html" class="project-link" aria-label="Open Deteksi Wajah project page">
+                                        <a href="project2.html" class="project-link" aria-label="Open Deteksi Wajah project page" data-i18n-attr="aria-label:projects.p2PageAria">
                                             <i class="fas fa-external-link-alt" aria-hidden="true"></i>
                                         </a>
-                                        <a href="https://github.com/ilham168/deteksi-wajah.git" class="project-link" aria-label="Open Deteksi Wajah source code on GitHub">
+                                        <a href="https://github.com/ilham168/deteksi-wajah.git" class="project-link" aria-label="Open Deteksi Wajah source code on GitHub" data-i18n-attr="aria-label:projects.p2CodeAria">
                                             <i class="fab fa-github" aria-hidden="true"></i>
                                         </a>
                                     </div>
                                 </div>
                             </div>
                             <div class="project-info">
-                                <h3>Deteksi Wajah</h3>
-                                <p> Computer Vision application to detect faces in real-time with 70% accuracy using digital image processing algorithms.</p>
+                                <h3 data-i18n="projects.p2Title">Deteksi Wajah</h3>
+                                <p data-i18n="projects.p2Desc"> Computer Vision application to detect faces in real-time with 70% accuracy using digital image processing algorithms.</p>
                                 <div class="project-tech">
                                     <span>Python</span>
                                     <span>OpenCV</span>
@@ -337,22 +356,22 @@ My goal is to keep learning, experimenting, and building useful projects while i
                                 <span class="project-id" aria-hidden="true">0x03</span>
                                 <picture>
                                     <source type="image/webp" srcset="images/optimized/klas2-800.webp 800w, images/optimized/klas2-1200.webp 1200w" sizes="(max-width: 768px) calc(100vw - 2rem), (max-width: 1024px) calc(50vw - 2.75rem), 400px">
-                                    <img src="images/klas2.jpg" alt="Project 3" width="1265" height="621" loading="lazy" decoding="async">
+                                    <img src="images/klas2.jpg" alt="Image Classification preview" width="1265" height="621" loading="lazy" decoding="async" data-i18n-attr="alt:projects.p3Alt">
                                 </picture>
                                 <div class="project-overlay">
                                     <div class="project-links">
-                                        <a href="project3.html" class="project-link" aria-label="Open Image Classification project page">
+                                        <a href="project3.html" class="project-link" aria-label="Open Image Classification project page" data-i18n-attr="aria-label:projects.p3PageAria">
                                             <i class="fas fa-external-link-alt" aria-hidden="true"></i>
                                         </a>
-                                        <a href="https://github.com/ilham168/klasifikasi-gambar-.git" class="project-link" aria-label="Open Image Classification source code on GitHub">
+                                        <a href="https://github.com/ilham168/klasifikasi-gambar-.git" class="project-link" aria-label="Open Image Classification source code on GitHub" data-i18n-attr="aria-label:projects.p3CodeAria">
                                             <i class="fab fa-github" aria-hidden="true"></i>
                                         </a>
                                     </div>
                                 </div>
                             </div>
                             <div class="project-info">
-                                <h3>Image Classification</h3>
-                                <p>A Deep Learning model capable of automatically classifying objects in images with 80% accuracy using CNN architecture.</p>
+                                <h3 data-i18n="projects.p3Title">Image Classification</h3>
+                                <p data-i18n="projects.p3Desc">A Deep Learning model capable of automatically classifying objects in images with 80% accuracy using CNN architecture.</p>
                                 <div class="project-tech">
                                     <span>Python</span>
                                     <span>TensorFlow</span>
@@ -365,19 +384,19 @@ My goal is to keep learning, experimenting, and building useful projects while i
                                 <span class="project-id" aria-hidden="true">0x04</span>
                                 <picture>
                                     <source type="image/webp" srcset="images/optimized/chat1-800.webp 800w, images/optimized/chat1-1200.webp 1200w" sizes="(max-width: 768px) calc(100vw - 2rem), (max-width: 1024px) calc(50vw - 2.75rem), 400px">
-                                    <img src="images/chat1.png" alt="Project 4" width="1915" height="950" loading="lazy" decoding="async">
+                                    <img src="images/chat1.png" alt="RAG Document Assistant preview" width="1915" height="950" loading="lazy" decoding="async" data-i18n-attr="alt:projects.p4Alt">
                                 </picture>
                                 <div class="project-overlay">
                                     <div class="project-links">
-                                        <a href="project4.html" class="project-link" aria-label="Open RAG Document Assistant project page">
+                                        <a href="project4.html" class="project-link" aria-label="Open RAG Document Assistant project page" data-i18n-attr="aria-label:projects.p4PageAria">
                                             <i class="fas fa-external-link-alt" aria-hidden="true"></i>
                                         </a>
                                     </div>
                                 </div>
                             </div>
                             <div class="project-info">
-                                <h3>RAG Document Assistant</h3>
-                                <p>An advanced AI chatbot capable of analyzing PDF documents and answering user. Built using Retrieval-Augmented Generation (RAG) architecture to provide real-time source citations.</p>
+                                <h3 data-i18n="projects.p4Title">RAG Document Assistant</h3>
+                                <p data-i18n="projects.p4Desc">An advanced AI chatbot capable of analyzing PDF documents and answering user. Built using Retrieval-Augmented Generation (RAG) architecture to provide real-time source citations.</p>
                                 <div class="project-tech">
                                     <span>Python</span>
                                     <span>Llama 3</span>
@@ -392,19 +411,19 @@ My goal is to keep learning, experimenting, and building useful projects while i
                                 <span class="project-id" aria-hidden="true">0x05</span>
                                 <picture>
                                     <source type="image/webp" srcset="images/optimized/kale1-800.webp 800w, images/optimized/kale1-1200.webp 1200w" sizes="(max-width: 768px) calc(100vw - 2rem), (max-width: 1024px) calc(50vw - 2.75rem), 400px">
-                                    <img src="images/kale1.jpg" alt="Project 5" width="1908" height="956" loading="lazy" decoding="async">
+                                    <img src="images/kale1.jpg" alt="Calendar preview" width="1908" height="956" loading="lazy" decoding="async" data-i18n-attr="alt:projects.p5Alt">
                                 </picture>
                                 <div class="project-overlay">
                                     <div class="project-links">
-                                        <a href="project5.html" class="project-link" aria-label="Open Calendar project page">
+                                        <a href="project5.html" class="project-link" aria-label="Open Calendar project page" data-i18n-attr="aria-label:projects.p5PageAria">
                                             <i class="fas fa-external-link-alt" aria-hidden="true"></i>
                                         </a>
                                     </div>
                                 </div>
                             </div>
                             <div class="project-info">
-                                <h3>Calendar</h3>
-                                <p>An interactive calendar application for daily note management built with a Python backend.</p>
+                                <h3 data-i18n="projects.p5Title">Calendar</h3>
+                                <p data-i18n="projects.p5Desc">An interactive calendar application for daily note management built with a Python backend.</p>
                                 <div class="project-tech">
                                     <span>Python</span>
                                     <span>Flask</span>
@@ -417,19 +436,19 @@ My goal is to keep learning, experimenting, and building useful projects while i
                                 <span class="project-id" aria-hidden="true">0x06</span>
                                 <picture>
                                     <source type="image/webp" srcset="images/optimized/analis-800.webp 800w" sizes="(max-width: 768px) calc(100vw - 2rem), (max-width: 1024px) calc(50vw - 2.75rem), 400px">
-                                    <img src="images/analis.jpg" alt="Project 6" width="791" height="722" loading="lazy" decoding="async">
+                                    <img src="images/analis.jpg" alt="Simple Sentiment Analysis preview" width="791" height="722" loading="lazy" decoding="async" data-i18n-attr="alt:projects.p6Alt">
                                 </picture>
                                 <div class="project-overlay">
                                     <div class="project-links">
-                                        <a href="https://github.com/ilham168/analisis-sentimen-sederhana.git" class="project-link" aria-label="Open Simple Sentiment Analysis source code on GitHub">
+                                        <a href="https://github.com/ilham168/analisis-sentimen-sederhana.git" class="project-link" aria-label="Open Simple Sentiment Analysis source code on GitHub" data-i18n-attr="aria-label:projects.p6CodeAria">
                                             <i class="fab fa-github" aria-hidden="true"></i>
                                         </a>
                                     </div>
                                 </div>
                             </div>
                             <div class="project-info">
-                                <h3>Simple Sentiment Analysis</h3>
-                                <p>An application that applies Natural Language Processing (NLP) techniques to classify user text or reviews into positive, negative sentiment categories.</p>
+                                <h3 data-i18n="projects.p6Title">Simple Sentiment Analysis</h3>
+                                <p data-i18n="projects.p6Desc">An application that applies Natural Language Processing (NLP) techniques to classify user text or reviews into positive, negative sentiment categories.</p>
                                 <div class="project-tech">
                                     <span>Python</span>
                                     <span>NLP</span>
@@ -446,8 +465,8 @@ My goal is to keep learning, experimenting, and building useful projects while i
 <section id="contact" class="section contact">
     <div class="container">
         <div class="section-heading section-heading-center" data-reveal>
-            <span class="section-label">// 05 — contact</span>
-            <h2 class="section-title">Get In Touch</h2>
+            <span class="section-label" data-i18n="contact.tag">// 05 — contact</span>
+            <h2 class="section-title" data-i18n="contact.title">Get In Touch</h2>
         </div>
         <div class="contact-content">
 
@@ -460,9 +479,9 @@ My goal is to keep learning, experimenting, and building useful projects while i
                         <i class="fas fa-envelope" aria-hidden="true"></i>
                     </div>
                     <div class="contact-details">
-                        <h3>Email</h3>
+                        <h3 data-i18n="contact.emailTitle">Email</h3>
                         <p>ilhamrisanjaya660@gmail.com</p>
-                        <a href="mailto:ilhamrisanjaya660@gmail.com">Send Email</a>
+                        <a href="mailto:ilhamrisanjaya660@gmail.com" data-i18n="contact.emailAction">Send Email</a>
                     </div>
                 </div>
 
@@ -472,9 +491,9 @@ My goal is to keep learning, experimenting, and building useful projects while i
                         <i class="fab fa-whatsapp" aria-hidden="true"></i>
                     </div>
                     <div class="contact-details">
-                        <h3>WhatsApp</h3>
+                        <h3 data-i18n="contact.waTitle">WhatsApp</h3>
                         <p>(+62) 87 8617 04734</p>
-                        <a href="https://wa.me/6287861704734?text=Halo%20." target="_blank" rel="noopener noreferrer" aria-label="Send a WhatsApp message to Ilham">Send Message</a>
+                        <a href="https://wa.me/6287861704734?text=Halo%20." target="_blank" rel="noopener noreferrer" aria-label="Send a WhatsApp message to Ilham" data-i18n-attr="aria-label:contact.waAria" data-i18n="contact.waAction">Send Message</a>
                     </div>
                 </div>
 
@@ -484,9 +503,9 @@ My goal is to keep learning, experimenting, and building useful projects while i
                         <i class="fab fa-linkedin-in" aria-hidden="true"></i>
                     </div>
                     <div class="contact-details">
-                        <h3>LinkedIn</h3>
+                        <h3 data-i18n="contact.linkedinTitle">LinkedIn</h3>
                         <p>m-ilhamr</p>
-                        <a href="https://www.linkedin.com/in/m-ilhamr" target="_blank" rel="noopener noreferrer" aria-label="Visit Ilham's LinkedIn profile">Visit Profile</a>
+                        <a href="https://www.linkedin.com/in/m-ilhamr" target="_blank" rel="noopener noreferrer" aria-label="Visit Ilham's LinkedIn profile" data-i18n-attr="aria-label:contact.linkedinAria" data-i18n="contact.linkedinAction">Visit Profile</a>
                     </div>
                 </div>
 
@@ -496,9 +515,9 @@ My goal is to keep learning, experimenting, and building useful projects while i
                         <i class="fab fa-github" aria-hidden="true"></i>
                     </div>
                     <div class="contact-details">
-                        <h3>GitHub</h3>
+                        <h3 data-i18n="contact.githubTitle">GitHub</h3>
                         <p>ilham168</p>
-                        <a href="https://github.com/ilham168" target="_blank" rel="noopener noreferrer" aria-label="Visit Ilham's GitHub profile">Visit Profile</a>
+                        <a href="https://github.com/ilham168" target="_blank" rel="noopener noreferrer" aria-label="Visit Ilham's GitHub profile" data-i18n-attr="aria-label:contact.githubAria" data-i18n="contact.githubAction">Visit Profile</a>
                     </div>
                 </div>
 
@@ -508,9 +527,9 @@ My goal is to keep learning, experimenting, and building useful projects while i
                         <i class="fab fa-instagram" aria-hidden="true"></i>
                     </div>
                     <div class="contact-details">
-                        <h3>Instagram</h3>
+                        <h3 data-i18n="contact.instagramTitle">Instagram</h3>
                         <p>@ilhmrsy</p>
-                        <a href="https://www.instagram.com/ilhmrsy" target="_blank" rel="noopener noreferrer" aria-label="Visit Ilham's Instagram profile">Visit Profile</a>
+                        <a href="https://www.instagram.com/ilhmrsy" target="_blank" rel="noopener noreferrer" aria-label="Visit Ilham's Instagram profile" data-i18n-attr="aria-label:contact.instagramAria" data-i18n="contact.instagramAction">Visit Profile</a>
                     </div>
                 </div>
             </div>
@@ -521,6 +540,7 @@ My goal is to keep learning, experimenting, and building useful projects while i
     </main>
 
     <script src="particles.js"></script>
+    <script src="i18n.js"></script>
     <script src="script.js"></script>
 </body>
 </html>
