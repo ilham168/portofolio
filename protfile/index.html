@@ -1,546 +1,306 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="color-scheme" content="dark light">
-    <meta name="theme-color" content="#0a0a0a">
-    <meta name="description" content="Portfolio of Ilham – a student at Universitas Teknologi Digital Indonesia exploring Artificial Intelligence, Machine Learning, and software development.">
-    <title>Portofolio Ilham</title>
-    <script>
-        (function() {
-            try {
-                var validThemes = {'dark': true, 'light': true};
-                var savedTheme = localStorage.getItem('theme');
-                var theme = validThemes[savedTheme] ? savedTheme : null;
-                if (!theme) {
-                    theme = window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
-                }
-                document.documentElement.setAttribute('data-theme', theme);
-                document.documentElement.style.colorScheme = theme;
-                document.documentElement.classList.add('js');
-            } catch (e) {
-                document.documentElement.classList.add('js');
-            }
-        })();
-    </script>
-    <script>
-        (function() {
-            try {
-                var validLangs = {'en': true, 'id': true};
-                var savedLang = localStorage.getItem('lang');
-                var lang = validLangs[savedLang] ? savedLang : null;
-                if (!lang) {
-                    lang = (navigator.language || '').toLowerCase().indexOf('id') === 0 ? 'id' : 'en';
-                }
-                document.documentElement.setAttribute('lang', lang);
-            } catch (e) {}
-        })();
-    </script>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'">
-    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap"></noscript>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" media="print" onload="this.media='all'">
-    <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"></noscript>
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ilham Risanjaya — AI Engineer &amp; Software Developer</title>
+  <meta name="description" content="Ilham Risanjaya is an AI Engineer and Software Developer in Yogyakarta, building web applications and applying machine learning to practical problems.">
+  <meta name="author" content="Ilham Risanjaya">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#FAFAF9">
+  <link rel="canonical" href="https://portofolio-tau-rust.vercel.app/">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Ilham Risanjaya">
+  <meta property="og:title" content="Ilham Risanjaya — AI Engineer &amp; Software Developer">
+  <meta property="og:description" content="Building intelligent systems and practical software. Selected projects, experience and contact.">
+  <meta property="og:url" content="https://portofolio-tau-rust.vercel.app/">
+  <meta property="og:image" content="https://portofolio-tau-rust.vercel.app/assets/img/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="id_ID">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Ilham Risanjaya — AI Engineer &amp; Software Developer">
+  <meta name="twitter:description" content="Building intelligent systems and practical software.">
+  <meta name="twitter:image" content="https://portofolio-tau-rust.vercel.app/assets/img/og-image.jpg">
+
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+
+  <script>
+    (function () {
+      var d = document.documentElement;
+      d.classList.add('js');
+      try {
+        var th = localStorage.getItem('theme');
+        d.setAttribute('data-theme', th === 'dark' ? 'dark' : 'light');
+        var lg = localStorage.getItem('lang');
+        if (lg !== 'en' && lg !== 'id') lg = (navigator.language || '').toLowerCase().indexOf('id') === 0 ? 'id' : 'en';
+        d.setAttribute('lang', lg);
+      } catch (e) {}
+    })();
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap">
+  <link rel="preload" as="image" href="assets/img/portrait-960.webp" imagesrcset="assets/img/portrait-560.webp 560w, assets/img/portrait-960.webp 960w" imagesizes="(max-width: 960px) 100vw, 34vw">
+  <link rel="stylesheet" href="assets/css/site.css?v=6">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Ilham Risanjaya",
+    "jobTitle": "AI Engineer & Software Developer",
+    "url": "https://portofolio-tau-rust.vercel.app/",
+    "image": "https://portofolio-tau-rust.vercel.app/assets/img/portrait.jpg",
+    "email": "mailto:ilhamrisanjaya660@gmail.com",
+    "address": { "@type": "PostalAddress", "addressLocality": "Yogyakarta", "addressCountry": "ID" },
+    "alumniOf": { "@type": "CollegeOrUniversity", "name": "Universitas Teknologi Digital Indonesia" },
+    "sameAs": ["https://www.linkedin.com/in/m-ilhamr", "https://github.com/ilham168"]
+  }
+  </script>
 </head>
 <body>
-    <canvas id="particle-field" aria-hidden="true"></canvas>
+  <!-- Icon sprite -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-arrow-up-right" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12.5-7.5a1 1 0 0 0 0-1.72L8.5 3.64A1 1 0 0 0 7 4.5Z"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><rect x="6" y="4.5" width="4" height="15" rx="1"/><rect x="14" y="4.5" width="4" height="15" rx="1"/></symbol>
+    <symbol id="i-expand" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 8h16M4 16h16"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 6 8.5-6"/></symbol>
+    <symbol id="i-github" viewBox="0 0 24 24"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.87-1.37-3.87-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.8 1.19 1.83 1.19 3.09 0 4.42-2.69 5.4-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></symbol>
+    <symbol id="i-linkedin" viewBox="0 0 24 24"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></symbol>
+  </svg>
 
-    <header>
-        <nav class="navbar" aria-label="Primary navigation">
-            <a href="#home" class="nav-brand" aria-label="Ilham, back to home" data-i18n-attr="aria-label:nav.brandAria">ilham<span class="brand-dot">.</span></a>
-            <ul class="nav-menu" id="primary-navigation">
-                <li><a href="#home" class="nav-link active" aria-current="location" data-i18n="nav.home">Home</a></li>
-                <li><a href="#about" class="nav-link" data-i18n="nav.about">About</a></li>
-                <li><a href="#service" class="nav-link" data-i18n="nav.services">Services</a></li>
-                <li><a href="#project" class="nav-link" data-i18n="nav.projects">Projects</a></li>
-                <li><a href="#contact" class="nav-link" data-i18n="nav.contact">Contact</a></li>
-            </ul>
-            <div class="nav-actions">
-                <div class="lang-toggle" role="group" aria-label="Language selector" data-i18n-attr="aria-label:nav.langSelectorAria">
-                    <button class="lang-btn active" type="button" data-lang="en" aria-pressed="true" lang="en">EN</button>
-                    <span class="lang-divider" aria-hidden="true">|</span>
-                    <button class="lang-btn" type="button" data-lang="id" aria-pressed="false" lang="id">ID</button>
-                </div>
-                <button class="theme-toggle" type="button" aria-label="Switch to light theme" aria-pressed="false" data-theme-toggle>
-                    <i class="fas fa-sun theme-icon-sun" aria-hidden="true"></i>
-                    <i class="fas fa-moon theme-icon-moon" aria-hidden="true"></i>
-                </button>
-                <div class="nav-cta">
-                    <a href="#contact" class="cta-btn" data-i18n="nav.cta">Let's Talk</a>
-                </div>
-                <button class="hamburger" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="primary-navigation" data-i18n-attr="aria-label:nav.menuOpenAria">
-                    <span></span>
-                    <span></span>
-                    <span></span>
-                </button>
+  <a class="skip-link" href="#main" data-i18n="skip">Skip to content</a>
+
+  <header class="site-header">
+    <nav class="nav container" aria-label="Primary">
+      <a href="#home" class="brand">
+        <span class="brand__name">Ilham Risanjaya</span>
+        <span class="brand__role" data-i18n="role">AI Engineer &amp; Software Developer</span>
+      </a>
+
+      <ul class="nav__links" id="site-menu">
+        <li><a class="nav__link" href="#home" data-i18n="nav.home">Home</a></li>
+        <li><a class="nav__link" href="#about" data-i18n="nav.about">About</a></li>
+        <li><a class="nav__link" href="#project" data-i18n="nav.projects">Projects</a></li>
+        <li><a class="nav__link" href="#experience" data-i18n="nav.experience">Experience</a></li>
+        <li><a class="nav__link" href="#expertise" data-i18n="nav.expertise">Expertise</a></li>
+        <li><a class="nav__link" href="#contact" data-i18n="nav.contact">Contact</a></li>
+      </ul>
+
+      <div class="nav__tools">
+        <div class="lang-switch" role="group" aria-label="Language" data-i18n-attr="aria-label:nav.lang">
+          <button type="button" data-lang="en" aria-pressed="true" lang="en">EN</button>
+          <button type="button" data-lang="id" aria-pressed="false" lang="id">ID</button>
+        </div>
+        <button type="button" class="icon-btn theme-btn" data-theme-toggle aria-pressed="false" aria-label="Switch to dark theme">
+          <svg class="icon icon-sun" aria-hidden="true"><use href="#i-sun"/></svg>
+          <svg class="icon icon-moon" aria-hidden="true"><use href="#i-moon"/></svg>
+        </button>
+        <button type="button" class="icon-btn menu-btn" aria-expanded="false" aria-controls="site-menu" aria-label="Open menu">
+          <svg class="icon icon-menu" aria-hidden="true"><use href="#i-menu"/></svg>
+          <svg class="icon icon-close" aria-hidden="true" style="display:none"><use href="#i-close"/></svg>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main">
+    <!-- Hero -->
+    <section id="home" class="hero" aria-labelledby="hero-title">
+      <div class="container hero__grid">
+        <div class="hero__copy">
+          <p class="hero__identity">
+            <span class="hero__name">Ilham Risanjaya</span>
+            <span class="hero__role" data-i18n="role">AI Engineer &amp; Software Developer</span>
+          </p>
+          <h1 class="hero__title" id="hero-title">
+            <span data-i18n="hero.title1">Building Intelligent Systems.</span>
+            <span class="muted" data-i18n="hero.title2">Creating Practical Software.</span>
+          </h1>
+          <p class="hero__lead" data-i18n="hero.lead">I focus on software development and on applying Artificial Intelligence and Machine Learning to build practical digital solutions. I care about systems that do more than work technically — they should be genuinely useful and valuable to the people who use them.</p>
+          <div class="hero__actions">
+            <a class="btn btn--primary" href="#project">
+              <span data-i18n="hero.ctaWork">Explore My Work</span>
+              <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg>
+            </a>
+            <a class="btn btn--ghost" href="#contact" data-i18n="hero.ctaContact">Get In Touch</a>
+          </div>
+          <dl class="hero__facts">
+            <div>
+              <dt class="fact__label" data-i18n="hero.focusLabel">Focus</dt>
+              <dd class="fact__value" data-i18n="hero.focus">AI / ML · Web applications</dd>
             </div>
-        </nav>
-    </header>
-
-    <main>
-        <section id="home" class="section home">
-            <div class="container">
-                <div class="home-content">
-                    <div class="home-text">
-                        <div class="hero-meta">
-                            <span class="section-label" data-i18n="hero.tag">// 01 — home</span>
-                            <span class="status-badge">
-                                <span class="status-dot" aria-hidden="true"></span>
-                                <span data-i18n="hero.status">Open to work</span>
-                            </span>
-                        </div>
-                        <div class="greeting" data-i18n="hero.greeting">👋 Hello there!</div>
-                        <h1 class="hero-title"><span data-i18n="hero.titlePrefix">I'm </span><span class="accent">Ilham</span></h1>
-                        <h2 class="hero-subtitle" id="rotating-profession"></h2>
-                        <p class="hero-desc" data-i18n="hero.description">I'm Ilham, a passionate learner who is currently exploring the world of Artificial Intelligence.
-I enjoy understanding how systems work from the basic concepts to how AI can help solve real-world problems.
-Right now, I'm focusing on deepening my knowledge of AI, programming, and modern software development.
-My goal is to keep learning, experimenting, and building useful projects while improving little by little every day.</p>
-                        
-                        <div class="hero-actions">
-                            <button class="hire-btn primary">
-                                <span data-i18n="hero.hireBtn">Hire Me</span>
-                                <i class="fas fa-arrow-right" aria-hidden="true"></i>
-                            </button>
-                            <button class="hire-btn secondary" data-download-cv>
-                                <i class="fas fa-download" aria-hidden="true"></i>
-                                <span data-i18n="hero.cvBtn">Download CV</span>
-                            </button>
-                        </div>
-
-                        <div class="social-links">
-                            <a href="https://www.linkedin.com/in/m-ilhamr" aria-label="LinkedIn profile" class="social-icon linkedin" data-i18n-attr="aria-label:hero.socialLinkedinAria">
-                                <i class="fab fa-linkedin-in" aria-hidden="true"></i>
-                            </a>
-                            <a href="https://github.com/ilham168" aria-label="GitHub profile" class="social-icon github" data-i18n-attr="aria-label:hero.socialGithubAria">
-                                <i class="fab fa-github" aria-hidden="true"></i>
-                            </a>
-                            <a href="https://www.instagram.com/ilhmrsy?igsh=a2ZrdG12dTE2ZTRh&utm_source=qr" aria-label="Instagram profile" class="social-icon instagram" data-i18n-attr="aria-label:hero.socialInstagramAria">
-                                <i class="fab fa-instagram" aria-hidden="true"></i>
-                            </a>
-                        </div>
-                    </div>
-                    
-                    <div class="home-image">
-                        <div class="image-container">
-                            <picture>
-                                <source type="image/webp" srcset="images/optimized/img-800.webp 800w, images/optimized/img-1200.webp 1200w" sizes="(max-width: 480px) 250px, (max-width: 768px) 300px, 420px">
-                                <img src="images/img.jpg" alt="Profile photo of Ilham" class="profile-image" width="3024" height="4032" fetchpriority="high" decoding="async" data-i18n-attr="alt:hero.photoAlt">
-                            </picture>
-                            <div class="floating-card card-1">
-                                <i class="fas fa-seedling" aria-hidden="true"></i>
-                                <span data-i18n="hero.badgeMindset">Growth Mindset</span>
-                            </div>
-                            <div class="floating-card card-2">
-                                <i class="fas fa-brain" aria-hidden="true"></i>
-                                <span data-i18n="hero.badgeAi">AI Enthusiast</span>
-                            </div>
-                            <div class="floating-card card-3">
-                                <i class="fas fa-book-reader" aria-hidden="true"></i>
-                                <span data-i18n="hero.badgeLearner">Fast Learner</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
+            <div>
+              <dt class="fact__label" data-i18n="hero.basedLabel">Based in</dt>
+              <dd class="fact__value" data-i18n="hero.based">Yogyakarta, Indonesia</dd>
             </div>
-        </section>
-
-        <section id="about" class="section about">
-            <div class="container">
-                <div class="about-content" data-reveal-group>
-                    <div class="about-image" data-reveal>
-                        <div class="image-wrapper">
-                            <picture>
-                                <source type="image/webp" srcset="images/optimized/img1-800.webp 800w, images/optimized/img1-1200.webp 1200w" sizes="(max-width: 480px) 250px, (max-width: 768px) 300px, 460px">
-                                <img src="images/img1.jpg" alt="About Ilham" class="about-img" width="3024" height="4032" loading="lazy" decoding="async" data-i18n-attr="alt:about.imgAlt">
-                            </picture>
-                        </div>
-                    </div>
-
-                    <div class="about-text">
-                        <div class="section-heading" data-reveal>
-                            <span class="section-label" data-i18n="about.tag">// 02 — about</span>
-                            <h2 class="section-title" data-i18n="about.title">About Me</h2>
-                        </div>
-                        <div class="about-description" data-reveal>
-                            <p data-i18n="about.p1">I'm Ilham, a software development enthusiast based in Indonesia who is currently learning and exploring the world of Artificial Intelligence. My journey in tech has been shaped by curiosity especially about how systems work, from the fundamentals to real-world applications.</p>
-
-                            <p data-i18n="about.p2">I'm actively developing my skills in programming, AI, and modern software development. I enjoy building projects that help me understand concepts more deeply while improving step by step through hands-on practice.</p>
-
-                            <p data-i18n="about.p3">Outside of coding and learning AI, I usually spend my time exploring new ideas, experimenting with small projects, or discovering technologies that can expand my knowledge and creativity.</p>
-                        </div>
-
-                        <div class="about-highlights" data-reveal>
-                            <div class="highlight">
-                                <i class="fas fa-graduation-cap" aria-hidden="true"></i>
-                                <div>
-                                    <h4 data-i18n="about.educationTitle">Education</h4>
-                                    <p>Universitas Teknologi Digital Indonesia</p>
-                                </div>
-                            </div>
-                            <div class="highlight">
-                                <i class="fas fa-map-marker-alt" aria-hidden="true"></i>
-                                <div>
-                                    <h4 data-i18n="about.locationTitle">Location</h4>
-                                    <p>Banguntapan, Bantul, Yogyakarta</p>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="about-actions" data-reveal>
-                            <button class="about-btn" type="button">
-                                <span data-i18n="about.cvBtn">Download CV</span>
-                                <i class="fas fa-download" aria-hidden="true"></i>
-                            </button>
-                        </div>
-                    </div>
-                </div>
+            <div>
+              <dt class="fact__label" data-i18n="hero.statusLabel">Status</dt>
+              <dd class="fact__value"><span class="status-dot" aria-hidden="true"></span><span data-i18n="hero.status">Open to opportunities</span></dd>
             </div>
-        </section>
-        <!-- Services Section -->
-        <section id="service" class="section services">
-            <div class="container">
-                <div class="section-heading section-heading-center" data-reveal>
-                    <span class="section-label" data-i18n="services.tag">// 03 — services</span>
-                    <h2 class="section-title" data-i18n="services.title">What I Do</h2>
-                </div>
-                <div class="services-content">
-                    <div class="services-grid" data-reveal-group>
+          </dl>
+        </div>
 
-                        <div class="service-card" data-reveal data-tilt>
-                            <span class="service-id" aria-hidden="true">0x01</span>
-                            <div class="service-icon">
-                                <i class="fas fa-brain" aria-hidden="true"></i>
-                            </div>
-                            <h3 data-i18n="services.s1Title">AI & Machine Learning Learning Path</h3>
-                            <p data-i18n="services.s1Desc">I am currently learning and practicing fundamental AI and Machine Learning concepts, including supervised learning, deep learning basics, and model training.</p>
-                            <div class="service-features">
-                                <span data-i18n="services.s1F1">Python for AI</span>
-                                <span data-i18n="services.s1F2">Model Training</span>
-                                <span data-i18n="services.s1F3">Hands-on Projects</span>
-                            </div>
-                        </div>
+        <figure class="hero__media portrait">
+          <div class="portrait__frame">
+            <picture>
+              <source type="image/webp" srcset="assets/img/portrait-560.webp 560w, assets/img/portrait-960.webp 960w" sizes="(max-width: 960px) 100vw, 34vw">
+              <img src="assets/img/portrait.jpg" width="960" height="1200" alt="Portrait of Ilham Risanjaya standing against a gallery wall" data-i18n-attr="alt:hero.photoAlt" fetchpriority="high" decoding="async">
+            </picture>
+          </div>
+          <figcaption><span>Ilham Risanjaya</span><span data-i18n="hero.caption">Yogyakarta</span></figcaption>
+        </figure>
+      </div>
+    </section>
 
-                        <div class="service-card" data-reveal data-tilt>
-                            <span class="service-id" aria-hidden="true">0x02</span>
-                            <div class="service-icon">
-                                <i class="fas fa-code" aria-hidden="true"></i>
-                            </div>
-                            <h3 data-i18n="services.s2Title">Software Development</h3>
-                            <p data-i18n="services.s2Desc">I build small to medium projects to improve my understanding of algorithms, data structures, and real-world development workflows using languages I am studying.</p>
-                            <div class="service-features">
-                                <span>Java &amp; C</span>
-                                <span data-i18n="services.s2F2">Problem Solving</span>
-                                <span data-i18n="services.s2F3">Clean Code Practice</span>
-                            </div>
-                        </div>
+    <!-- About -->
+    <section id="about" class="section" aria-labelledby="about-title">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow" data-i18n="about.eyebrow">About</p>
+        </div>
+        <div class="about__grid">
+          <h2 class="about__statement" id="about-title" data-reveal data-i18n="about.statement">A software developer working where AI, data and product meet.</h2>
+          <div class="about__body" data-reveal>
+            <p data-i18n="about.p1">I’m a software developer with a strong interest in Artificial Intelligence, Machine Learning and digital product development.</p>
+            <p data-i18n="about.p2">Across internships and projects I’ve worked on data processing, web application development and applying technology to practical problems.</p>
+            <dl class="about__facts">
+              <div><dt data-i18n="about.eduLabel">Education</dt><dd data-i18n="about.edu">Universitas Teknologi Digital Indonesia</dd></div>
+              <div><dt data-i18n="about.locLabel">Location</dt><dd data-i18n="about.loc">Bantul, Yogyakarta, Indonesia</dd></div>
+              <div><dt data-i18n="about.focusLabel">Focus</dt><dd data-i18n="about.focus">Machine learning, web applications, SaaS products</dd></div>
+            </dl>
+          </div>
+        </div>
+      </div>
+    </section>
 
-                        <div class="service-card" data-reveal data-tilt>
-                            <span class="service-id" aria-hidden="true">0x03</span>
-                            <div class="service-icon">
-                                <i class="fas fa-globe" aria-hidden="true"></i>
-                            </div>
-                            <h3 data-i18n="services.s3Title">Web Development (Learning)</h3>
-                            <p data-i18n="services.s3Desc">I develop simple websites and web-based applications to strengthen my understanding of frontend and backend fundamentals.</p>
-                            <div class="service-features">
-                                <span>HTML, CSS, JS</span>
-                                <span data-i18n="services.s3F2">Responsive Layouts</span>
-                                <span data-i18n="services.s3F3">Modern UI Practice</span>
-                            </div>
-                        </div>
+    <!-- Projects (id kept as "project" so existing #project links keep working) -->
+    <section id="project" class="section" aria-labelledby="projects-title">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <p class="eyebrow" data-i18n="projects.eyebrow">Selected Work</p>
+          <h2 class="section-title" id="projects-title" data-i18n="projects.title">Five projects, built end to end or contributed to.</h2>
+          <p class="section-intro" data-i18n="projects.intro">Each project is shown as a demo.</p>
+        </div>
+        <div class="projects__list" id="projects-list"></div>
+        <noscript><p class="muted">Enable JavaScript to see the project list.</p></noscript>
+      </div>
+    </section>
 
-                        <div class="service-card" data-reveal data-tilt>
-                            <span class="service-id" aria-hidden="true">0x04</span>
-                            <div class="service-icon">
-                                <i class="fas fa-robot" aria-hidden="true"></i>
-                            </div>
-                            <h3 data-i18n="services.s4Title">AI Mini Projects</h3>
-                            <p data-i18n="services.s4Desc">I enjoy experimenting with small AI-based projects such as text classification, basic computer vision, and simple neural network implementations.</p>
-                            <div class="service-features">
-                                <span data-i18n="services.s4F1">ML Models</span>
-                                <span>Computer Vision</span>
-                                <span data-i18n="services.s4F3">Experimentation</span>
-                            </div>
-                        </div>
+    <!-- Experience -->
+    <section id="experience" class="section" aria-labelledby="experience-title">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <p class="eyebrow" data-i18n="experience.eyebrow">Experience</p>
+          <h2 class="section-title" id="experience-title" data-i18n="experience.title">Where I’ve contributed.</h2>
+          <p class="section-intro" data-i18n="experience.intro">Internships, teaching and community work.</p>
+        </div>
+        <ol class="timeline" id="experience-list"></ol>
+      </div>
+    </section>
 
-                        <div class="service-card" data-reveal data-tilt>
-                            <span class="service-id" aria-hidden="true">0x05</span>
-                            <div class="service-icon">
-                                <i class="fas fa-lightbulb" aria-hidden="true"></i>
-                            </div>
-                            <h3 data-i18n="services.s5Title">Continuous Learning</h3>
-                            <p data-i18n="services.s5Desc">I regularly explore new technologies, tools, and frameworks to expand my skills and stay updated with the fast-moving tech world.</p>
-                            <div class="service-features">
-                                <span data-i18n="services.s5F1">Self-Learning</span>
-                                <span data-i18n="services.s5F2">Documentation</span>
-                                <span data-i18n="services.s5F3">Growth Mindset</span>
-                            </div>
-                        </div>
+    <!-- Expertise (legacy #service anchor kept for old links) -->
+    <section id="expertise" class="section" aria-labelledby="expertise-title">
+      <span id="service" aria-hidden="true"></span>
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <p class="eyebrow" data-i18n="expertise.eyebrow">Expertise</p>
+          <h2 class="section-title" id="expertise-title" data-i18n="expertise.title">Tools I’ve used in real projects.</h2>
+          <p class="section-intro" data-i18n="expertise.intro">Grouped by area.</p>
+        </div>
+        <ul class="skills" id="skills-list"></ul>
+      </div>
+    </section>
 
-                    </div>
-                </div>
-            </div>
-        </section>
+    <!-- Contact -->
+    <section id="contact" class="section contact" aria-labelledby="contact-title">
+      <div class="container contact__grid">
+        <div class="contact__copy" data-reveal>
+          <p class="eyebrow" data-i18n="contact.eyebrow">Contact</p>
+          <h2 class="contact__title" id="contact-title">
+            <span data-i18n="contact.title1">Have a project or</span>
+            <em data-i18n="contact.title2">opportunity in mind?</em>
+          </h2>
+          <p class="contact__lead" data-i18n="contact.lead">Let’s connect.</p>
+        </div>
+        <ul class="contact__list" data-reveal>
+          <li>
+            <a class="contact__item" href="mailto:ilhamrisanjaya660@gmail.com">
+              <span><span class="contact__label" data-i18n="contact.email">Email</span><span class="contact__value">ilhamrisanjaya660@gmail.com</span></span>
+              <svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg>
+            </a>
+          </li>
+          <li>
+            <a class="contact__item" href="https://www.linkedin.com/in/m-ilhamr" target="_blank" rel="noopener noreferrer">
+              <span><span class="contact__label" data-i18n="contact.linkedin">LinkedIn</span><span class="contact__value">in/m-ilhamr</span></span>
+              <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg>
+            </a>
+          </li>
+          <li>
+            <a class="contact__item" href="https://github.com/ilham168" target="_blank" rel="noopener noreferrer">
+              <span><span class="contact__label" data-i18n="contact.github">GitHub</span><span class="contact__value">github.com/ilham168</span></span>
+              <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </section>
+  </main>
 
-
-        <!-- Projects Section -->
-        <section id="project" class="section projects">
-            <div class="container">
-                <div class="section-heading section-heading-center" data-reveal>
-                    <span class="section-label" data-i18n="projects.tag">// 04 — projects</span>
-                    <h2 class="section-title" data-i18n="projects.title">Featured Projects</h2>
-                </div>
-                <div class="projects-content">
-                    <div class="projects-grid" data-reveal-group>
-                        <div class="project-card" data-reveal data-tilt>
-                            <div class="project-image">
-                                <span class="project-id" aria-hidden="true">0x01</span>
-                                <picture>
-                                    <source type="image/webp" srcset="images/optimized/cleveroad1-800.webp 800w, images/optimized/cleveroad1-1200.webp 1200w" sizes="(max-width: 768px) calc(100vw - 2rem), (max-width: 1024px) calc(50vw - 2.75rem), 400px">
-                                    <img src="images/Cleveroad1.jpg" alt="Food Recipe Website preview" width="1917" height="971" loading="lazy" decoding="async" data-i18n-attr="alt:projects.p1Alt">
-                                </picture>
-                                <div class="project-overlay">
-                                    <div class="project-links">
-                                        <a href="https://food-iota-two.vercel.app/" class="project-link" aria-label="Open Food Recipe Website live demo" data-i18n-attr="aria-label:projects.p1LiveAria">
-                                            <i class="fas fa-external-link-alt" aria-hidden="true"></i>
-                                        </a>
-                                        <a href="https://github.com/ilham168/food.git" class="project-link" aria-label="Open Food Recipe Website source code on GitHub" data-i18n-attr="aria-label:projects.p1CodeAria">
-                                            <i class="fab fa-github" aria-hidden="true"></i>
-                                        </a>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="project-info">
-                                <h3 data-i18n="projects.p1Title">Food Recipe Website</h3>
-                                <p data-i18n="projects.p1Desc"> A modern and responsive food recipe website built to help users explore various dishes. Features include navigable categories, detailed recipe pages, and a clean UI for easy browsing.</p>
-                                <div class="project-tech">
-                                    <span>HTML</span>
-                                    <span>CSS</span>
-                                    <span>JavaScript</span>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="project-card" data-reveal data-tilt>
-                            <div class="project-image">
-                                <span class="project-id" aria-hidden="true">0x02</span>
-                                <picture>
-                                    <source type="image/webp" srcset="images/optimized/deteksiwajah-800.webp 800w, images/optimized/deteksiwajah-1200.webp 1200w" sizes="(max-width: 768px) calc(100vw - 2rem), (max-width: 1024px) calc(50vw - 2.75rem), 400px">
-                                    <img src="images/deteksiwajah.jpg" alt="Deteksi Wajah preview" width="1594" height="921" loading="lazy" decoding="async" data-i18n-attr="alt:projects.p2Alt">
-                                </picture>
-                                <div class="project-overlay">
-                                    <div class="project-links">
-                                        <a href="project2.html" class="project-link" aria-label="Open Deteksi Wajah project page" data-i18n-attr="aria-label:projects.p2PageAria">
-                                            <i class="fas fa-external-link-alt" aria-hidden="true"></i>
-                                        </a>
-                                        <a href="https://github.com/ilham168/deteksi-wajah.git" class="project-link" aria-label="Open Deteksi Wajah source code on GitHub" data-i18n-attr="aria-label:projects.p2CodeAria">
-                                            <i class="fab fa-github" aria-hidden="true"></i>
-                                        </a>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="project-info">
-                                <h3 data-i18n="projects.p2Title">Deteksi Wajah</h3>
-                                <p data-i18n="projects.p2Desc"> Computer Vision application to detect faces in real-time with 70% accuracy using digital image processing algorithms.</p>
-                                <div class="project-tech">
-                                    <span>Python</span>
-                                    <span>OpenCV</span>
-                                    <span>Computer Vision</span>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="project-card" data-reveal data-tilt>
-                            <div class="project-image">
-                                <span class="project-id" aria-hidden="true">0x03</span>
-                                <picture>
-                                    <source type="image/webp" srcset="images/optimized/klas2-800.webp 800w, images/optimized/klas2-1200.webp 1200w" sizes="(max-width: 768px) calc(100vw - 2rem), (max-width: 1024px) calc(50vw - 2.75rem), 400px">
-                                    <img src="images/klas2.jpg" alt="Image Classification preview" width="1265" height="621" loading="lazy" decoding="async" data-i18n-attr="alt:projects.p3Alt">
-                                </picture>
-                                <div class="project-overlay">
-                                    <div class="project-links">
-                                        <a href="project3.html" class="project-link" aria-label="Open Image Classification project page" data-i18n-attr="aria-label:projects.p3PageAria">
-                                            <i class="fas fa-external-link-alt" aria-hidden="true"></i>
-                                        </a>
-                                        <a href="https://github.com/ilham168/klasifikasi-gambar-.git" class="project-link" aria-label="Open Image Classification source code on GitHub" data-i18n-attr="aria-label:projects.p3CodeAria">
-                                            <i class="fab fa-github" aria-hidden="true"></i>
-                                        </a>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="project-info">
-                                <h3 data-i18n="projects.p3Title">Image Classification</h3>
-                                <p data-i18n="projects.p3Desc">A Deep Learning model capable of automatically classifying objects in images with 80% accuracy using CNN architecture.</p>
-                                <div class="project-tech">
-                                    <span>Python</span>
-                                    <span>TensorFlow</span>
-                                    <span>CNN</span>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="project-card" data-reveal data-tilt>
-                            <div class="project-image">
-                                <span class="project-id" aria-hidden="true">0x04</span>
-                                <picture>
-                                    <source type="image/webp" srcset="images/optimized/chat1-800.webp 800w, images/optimized/chat1-1200.webp 1200w" sizes="(max-width: 768px) calc(100vw - 2rem), (max-width: 1024px) calc(50vw - 2.75rem), 400px">
-                                    <img src="images/chat1.png" alt="RAG Document Assistant preview" width="1915" height="950" loading="lazy" decoding="async" data-i18n-attr="alt:projects.p4Alt">
-                                </picture>
-                                <div class="project-overlay">
-                                    <div class="project-links">
-                                        <a href="project4.html" class="project-link" aria-label="Open RAG Document Assistant project page" data-i18n-attr="aria-label:projects.p4PageAria">
-                                            <i class="fas fa-external-link-alt" aria-hidden="true"></i>
-                                        </a>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="project-info">
-                                <h3 data-i18n="projects.p4Title">RAG Document Assistant</h3>
-                                <p data-i18n="projects.p4Desc">An advanced AI chatbot capable of analyzing PDF documents and answering user. Built using Retrieval-Augmented Generation (RAG) architecture to provide real-time source citations.</p>
-                                <div class="project-tech">
-                                    <span>Python</span>
-                                    <span>Llama 3</span>
-                                    <span>ChromaDB</span>
-                                    <span>FastAPI</span>
-                                    <span>LangChain</span>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="project-card" data-reveal data-tilt>
-                            <div class="project-image">
-                                <span class="project-id" aria-hidden="true">0x05</span>
-                                <picture>
-                                    <source type="image/webp" srcset="images/optimized/kale1-800.webp 800w, images/optimized/kale1-1200.webp 1200w" sizes="(max-width: 768px) calc(100vw - 2rem), (max-width: 1024px) calc(50vw - 2.75rem), 400px">
-                                    <img src="images/kale1.jpg" alt="Calendar preview" width="1908" height="956" loading="lazy" decoding="async" data-i18n-attr="alt:projects.p5Alt">
-                                </picture>
-                                <div class="project-overlay">
-                                    <div class="project-links">
-                                        <a href="project5.html" class="project-link" aria-label="Open Calendar project page" data-i18n-attr="aria-label:projects.p5PageAria">
-                                            <i class="fas fa-external-link-alt" aria-hidden="true"></i>
-                                        </a>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="project-info">
-                                <h3 data-i18n="projects.p5Title">Calendar</h3>
-                                <p data-i18n="projects.p5Desc">An interactive calendar application for daily note management built with a Python backend.</p>
-                                <div class="project-tech">
-                                    <span>Python</span>
-                                    <span>Flask</span>
-                                    <span>HTML/CSS</span>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="project-card" data-reveal data-tilt>
-                            <div class="project-image">
-                                <span class="project-id" aria-hidden="true">0x06</span>
-                                <picture>
-                                    <source type="image/webp" srcset="images/optimized/analis-800.webp 800w" sizes="(max-width: 768px) calc(100vw - 2rem), (max-width: 1024px) calc(50vw - 2.75rem), 400px">
-                                    <img src="images/analis.jpg" alt="Simple Sentiment Analysis preview" width="791" height="722" loading="lazy" decoding="async" data-i18n-attr="alt:projects.p6Alt">
-                                </picture>
-                                <div class="project-overlay">
-                                    <div class="project-links">
-                                        <a href="https://github.com/ilham168/analisis-sentimen-sederhana.git" class="project-link" aria-label="Open Simple Sentiment Analysis source code on GitHub" data-i18n-attr="aria-label:projects.p6CodeAria">
-                                            <i class="fab fa-github" aria-hidden="true"></i>
-                                        </a>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="project-info">
-                                <h3 data-i18n="projects.p6Title">Simple Sentiment Analysis</h3>
-                                <p data-i18n="projects.p6Desc">An application that applies Natural Language Processing (NLP) techniques to classify user text or reviews into positive, negative sentiment categories.</p>
-                                <div class="project-tech">
-                                    <span>Python</span>
-                                    <span>NLP</span>
-                                    <span>Scikit-learn</span>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-<!-- Contact Section -->
-<section id="contact" class="section contact">
+  <footer class="footer">
     <div class="container">
-        <div class="section-heading section-heading-center" data-reveal>
-            <span class="section-label" data-i18n="contact.tag">// 05 — contact</span>
-            <h2 class="section-title" data-i18n="contact.title">Get In Touch</h2>
+      <div class="footer__grid">
+        <div class="footer__brand">
+          <p class="footer__name">Ilham Risanjaya</p>
+          <p data-i18n="role">AI Engineer &amp; Software Developer</p>
         </div>
-        <div class="contact-content">
-
-            <!-- Contact Info -->
-            <div class="contact-info" data-reveal-group>
-
-                <!-- Email -->
-                <div class="contact-item" data-reveal>
-                    <div class="contact-icon">
-                        <i class="fas fa-envelope" aria-hidden="true"></i>
-                    </div>
-                    <div class="contact-details">
-                        <h3 data-i18n="contact.emailTitle">Email</h3>
-                        <p>ilhamrisanjaya660@gmail.com</p>
-                        <a href="mailto:ilhamrisanjaya660@gmail.com" data-i18n="contact.emailAction">Send Email</a>
-                    </div>
-                </div>
-
-                <!-- WhatsApp -->
-                <div class="contact-item" data-reveal>
-                    <div class="contact-icon">
-                        <i class="fab fa-whatsapp" aria-hidden="true"></i>
-                    </div>
-                    <div class="contact-details">
-                        <h3 data-i18n="contact.waTitle">WhatsApp</h3>
-                        <p>(+62) 87 8617 04734</p>
-                        <a href="https://wa.me/6287861704734?text=Halo%20." target="_blank" rel="noopener noreferrer" aria-label="Send a WhatsApp message to Ilham" data-i18n-attr="aria-label:contact.waAria" data-i18n="contact.waAction">Send Message</a>
-                    </div>
-                </div>
-
-                <!-- LinkedIn -->
-                <div class="contact-item" data-reveal>
-                    <div class="contact-icon">
-                        <i class="fab fa-linkedin-in" aria-hidden="true"></i>
-                    </div>
-                    <div class="contact-details">
-                        <h3 data-i18n="contact.linkedinTitle">LinkedIn</h3>
-                        <p>m-ilhamr</p>
-                        <a href="https://www.linkedin.com/in/m-ilhamr" target="_blank" rel="noopener noreferrer" aria-label="Visit Ilham's LinkedIn profile" data-i18n-attr="aria-label:contact.linkedinAria" data-i18n="contact.linkedinAction">Visit Profile</a>
-                    </div>
-                </div>
-
-                <!-- GitHub -->
-                <div class="contact-item" data-reveal>
-                    <div class="contact-icon">
-                        <i class="fab fa-github" aria-hidden="true"></i>
-                    </div>
-                    <div class="contact-details">
-                        <h3 data-i18n="contact.githubTitle">GitHub</h3>
-                        <p>ilham168</p>
-                        <a href="https://github.com/ilham168" target="_blank" rel="noopener noreferrer" aria-label="Visit Ilham's GitHub profile" data-i18n-attr="aria-label:contact.githubAria" data-i18n="contact.githubAction">Visit Profile</a>
-                    </div>
-                </div>
-
-                <!-- Instagram -->
-                <div class="contact-item" data-reveal>
-                    <div class="contact-icon">
-                        <i class="fab fa-instagram" aria-hidden="true"></i>
-                    </div>
-                    <div class="contact-details">
-                        <h3 data-i18n="contact.instagramTitle">Instagram</h3>
-                        <p>@ilhmrsy</p>
-                        <a href="https://www.instagram.com/ilhmrsy" target="_blank" rel="noopener noreferrer" aria-label="Visit Ilham's Instagram profile" data-i18n-attr="aria-label:contact.instagramAria" data-i18n="contact.instagramAction">Visit Profile</a>
-                    </div>
-                </div>
-            </div>
+        <nav aria-labelledby="footer-nav">
+          <h2 id="footer-nav" data-i18n="footer.nav">Navigate</h2>
+          <ul>
+            <li><a href="#project" data-i18n="nav.projects">Projects</a></li>
+            <li><a href="#experience" data-i18n="nav.experience">Experience</a></li>
+            <li><a href="#expertise" data-i18n="nav.expertise">Expertise</a></li>
+            <li><a href="#contact" data-i18n="nav.contact">Contact</a></li>
+          </ul>
+        </nav>
+        <div>
+          <h2 data-i18n="footer.elsewhere">Elsewhere</h2>
+          <ul>
+            <li><a href="https://github.com/ilham168" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+            <li><a href="https://www.linkedin.com/in/m-ilhamr" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+            <li><a href="mailto:ilhamrisanjaya660@gmail.com">Email</a></li>
+          </ul>
         </div>
+      </div>
+      <div class="footer__bottom">
+        <p>© <span data-year>2026</span> Ilham Risanjaya. <span data-i18n="footer.rights">All rights reserved.</span></p>
+        <a href="#home" data-i18n="footer.top">Back to top</a>
+      </div>
     </div>
-</section>
+  </footer>
 
-    </main>
+  <dialog class="modal" id="video-modal" aria-labelledby="video-title">
+    <div class="modal__bar">
+      <h2 class="modal__title" id="video-title">Demo</h2>
+      <button type="button" class="icon-btn modal__close" data-close-modal aria-label="Close video" data-i18n-attr="aria-label:modal.close">
+        <svg class="icon" aria-hidden="true"><use href="#i-close"/></svg>
+      </button>
+    </div>
+    <div class="modal__frame" id="video-frame"></div>
+  </dialog>
 
-    <script src="particles.js"></script>
-    <script src="i18n.js"></script>
-    <script src="script.js"></script>
+  <script src="assets/js/content.js?v=6" defer></script>
+  <script src="assets/js/site.js?v=6" defer></script>
 </body>
 </html>
